@@ -417,9 +417,17 @@ and do not draw page-level conclusions from it.
    config import itself blocks). `pnpm lint` is also written as bare `eslint`, which
    waits on stdin. Type safety was gated by `next build`'s TypeScript step instead
    (clean). Fix the script to `eslint src` and investigate the config-load hang.
-2. **`next@16.4.0` reports a known security advisory.** The build warns and requires a
-   retry to continue. Upgrade before the next feature sprint; not attempted here
-   because it is a dependency-wide change unrelated to measurement.
+2. **`next@16.4.0` was vulnerable — fixed 25 Dec 2026.** Upgraded to **16.4.6**, which
+   clears every advisory in `next` itself (three critical, including an unauthenticated
+   RCE in the Image Optimization API, where `/_next/image` is live in production and the
+   SVG rejection that formed the only control has its own bypass below 16.4.5).
+   `pnpm audit` now reports **zero advisories in `next`**. **Correction:** on 16.4.0 the
+   build emitted a `SecurityFatalError` and a second invocation proceeded; that was the
+   unpatched-version warning, **not** a standing "retry gate". With 16.4.6 the warning is
+   absent and the build succeeds first time. The remaining audit hits
+   (`cross-spawn`, `zod`, `minimatch`, `semver`) are all in the ESLint **dev** tree, are
+   Windows- or build-time-only, and never reach the Vercel runtime — they belong to the
+   January dependency pass, not a release blocker.
 3. **The site has no `next/link`.** Every internal navigation is a full document load,
    which is why the delegated click listener and the explicit page view both matter.
    Converting to `next/link` is a performance decision for V1.2, not a bug.
@@ -530,8 +538,12 @@ still assumed a dark background. Two failures followed:
 | Hero eyebrow (5 hero files) | `text-zinc-500` → `text-zinc-400` | 3.61 → **6.64:1** |
 
 Verified in three states — idle form, success screen, error banner — with **zero** text
-nodes below 4.5:1 (worst remaining node 4.76:1), keyboard order unchanged, Enter and Space
-both submitting, and the reset still working.
+nodes below 4.5:1 **within the contact surface** (worst remaining node 4.76:1), keyboard
+order unchanged, Enter and Space both submitting, and the reset still working.
+
+This figure is scoped to the contact surface on purpose. The sitewide nav CTA
+"Start a Project" (white on `--accent`, **2.66:1**) appears on every page including
+`/contact`, and is counted in the §14 remainder below, not as a contact-form defect.
 
 ### Invisible-text bug found while measuring (fixed)
 

@@ -225,6 +225,24 @@ Vercel Analytics and Speed Insights **enabled** in the dashboard.
 | Preview alias | `iam-website-ten.vercel.app` (still resolves; canonicals consolidate it) |
 | Rollback | `git revert` of the commits above; each is isolated |
 
+**Security patch — 25 December 2026.** `next` 16.4.0 → **16.4.6** (and
+`eslint-config-next` to match) closes every advisory in `next`, including one
+unauthenticated RCE in the Image Optimization API that was reachable in production:
+`/_next/image` answers 200 on the live site and the SVG rejection forming the only
+control has its own bypass below 16.4.5. Verified after the bump — 9/9 pages 200,
+`/robots.txt` and `/sitemap.xml` 200, the `/_not-found` page prerendered at 404, the
+`/api/contact` status matrix unchanged (400/403/413/415/429/503 all still correct),
+image optimisation still working (a 232 KB source served as a 1,087-byte variant, WebP
+negotiation intact, SVG still refused with 400, external URLs still refused before any
+outbound fetch), one `page_view` per route, `generate_lead` 1/0 across delivered/502.
+No application code changed.
+
+**Correction to the earlier record:** the build's `SecurityFatalError` and the "retry"
+that followed were the *unpatched-version warning*, not a permanent build gate. On
+16.4.6 the build is clean on the first attempt. Remaining `pnpm audit` findings
+(`cross-spawn`, `zod`, `minimatch`, `semver`) are confined to the ESLint dev tree and do
+not reach the runtime; they are queued for the January dependency pass.
+
 **Push note:** the HTTPS credential in Keychain is read-only (403). Pushes go over SSH. Fix with `git remote set-url origin git@github.com:zodzod11/IAM-Website.git`.
 
 

@@ -1,0 +1,807 @@
+[
+ {
+  "section": "1-build",
+  "name": "installed next",
+  "ok": true,
+  "detail": "16.4.6"
+ },
+ {
+  "section": "1-build",
+  "name": "installed eslint-config-next",
+  "ok": true,
+  "detail": "16.4.6"
+ },
+ {
+  "section": "1-build",
+  "name": "package.json declares next 16.4.6",
+  "ok": true,
+  "detail": "16.4.6"
+ },
+ {
+  "section": "1-build",
+  "name": "package.json declares eslint-config-next 16.4.6",
+  "ok": true,
+  "detail": "16.4.6"
+ },
+ {
+  "section": "1-build",
+  "name": "no advisory check in the build path (only `next upgrade`)",
+  "ok": true,
+  "detail": [
+   "docs/01-app/02-guides/upgrading/agent-upgrade.md",
+   "cli/next-upgrade.js",
+   "cli/next-upgrade.js.map"
+  ]
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /about",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /contact",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /privacy",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /services",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /services/church-av",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /services/events",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /services/systems",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /work",
+  "ok": true,
+  "detail": "200 text/html; charset=utf-8"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /robots.txt",
+  "ok": true,
+  "detail": "200 text/plain"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /sitemap.xml",
+  "ok": true,
+  "detail": "200 application/xml"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /_not-found",
+  "ok": true,
+  "detail": "404 (the not-found page is served with 404 by design)"
+ },
+ {
+  "section": "2-routes",
+  "name": "POST /api/contact valid payload",
+  "ok": true,
+  "detail": "503 {\"ok\":false,\"code\":\"misconfigured\",\"error\":\"Our contact form is temporarily unavailable. Please email us directly at hello@impactaudiomedia.com.\",\"ref\":\"inq_612b4d28e9\"}"
+ },
+ {
+  "section": "2-routes",
+  "name": "POST /api/contact non-JSON -> 415",
+  "ok": true,
+  "detail": "415 unsupported_media_type"
+ },
+ {
+  "section": "2-routes",
+  "name": "POST /api/contact invalid -> 400 + field errors",
+  "ok": true,
+  "detail": "400 {\"name\":\"Enter your name\",\"email\":\"Enter a valid email address\",\"details\":\"Tell us a little more (at least 10 characters)\"}"
+ },
+ {
+  "section": "2-routes",
+  "name": "POST /api/contact honeypot -> 200 accepted (not delivered)",
+  "ok": true,
+  "detail": "200 accepted"
+ },
+ {
+  "section": "2-routes",
+  "name": "POST /api/contact foreign origin -> 403",
+  "ok": true,
+  "detail": "403 forbidden_origin"
+ },
+ {
+  "section": "2-routes",
+  "name": "GET /api/contact -> 405",
+  "ok": true,
+  "detail": 405
+ },
+ {
+  "section": "2-routes",
+  "name": "6 rapid submissions from one IP -> 429 rate_limited",
+  "ok": true,
+  "detail": "503,503,503,503,503,429 rate_limited"
+ },
+ {
+  "section": "5-image",
+  "name": "optimised jpg -> 200",
+  "ok": true,
+  "detail": 200
+ },
+ {
+  "section": "5-image",
+  "name": "optimised jpg content-type",
+  "ok": true,
+  "detail": "image/jpeg"
+ },
+ {
+  "section": "5-image",
+  "name": "optimised jpg is a real JPEG",
+  "ok": true,
+  "detail": "1087 bytes, magic=ffd8ff"
+ },
+ {
+  "section": "5-image",
+  "name": "SVG through /_next/image refused",
+  "ok": true,
+  "detail": 400
+ },
+ {
+  "section": "5-image",
+  "name": "SVG refusal body",
+  "ok": true,
+  "detail": "\"url\" parameter is valid but image type is not allowed"
+ },
+ {
+  "section": "6-image",
+  "name": "absolute external URL refused",
+  "ok": true,
+  "detail": "400 \"url\" parameter is not allowed"
+ },
+ {
+  "section": "6-image",
+  "name": "protocol-relative URL refused",
+  "ok": true,
+  "detail": "400 \"url\" parameter cannot be a protocol-relative URL (//)"
+ },
+ {
+  "section": "6-image",
+  "name": "missing url param refused",
+  "ok": true,
+  "detail": "400 \"url\" parameter is required"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/ hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/ exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/ page_view.page_path",
+  "ok": true,
+  "detail": "/"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/ page_view.page_title non-empty",
+  "ok": true,
+  "detail": "Event Production, AV Integration & Ministry Support in New England"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/ page_title matches served <title>",
+  "ok": true,
+  "detail": "Event Production, AV Integration & Ministry Support in New England vs Event Production, AV Integration & Ministry Support in New England"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/ page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/ no service_view",
+  "ok": true,
+  "detail": 0
+ },
+ {
+  "section": "3-analytics",
+  "name": "/ GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/about hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/about exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/about page_view.page_path",
+  "ok": true,
+  "detail": "/about"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/about page_view.page_title non-empty",
+  "ok": true,
+  "detail": "About | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/about page_title matches served <title>",
+  "ok": true,
+  "detail": "About | Impact - Audio & Media vs About | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/about page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/about"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/about no service_view",
+  "ok": true,
+  "detail": 0
+ },
+ {
+  "section": "3-analytics",
+  "name": "/about GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/contact hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/contact exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/contact page_view.page_path",
+  "ok": true,
+  "detail": "/contact"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/contact page_view.page_title non-empty",
+  "ok": true,
+  "detail": "Contact | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/contact page_title matches served <title>",
+  "ok": true,
+  "detail": "Contact | Impact - Audio & Media vs Contact | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/contact page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/contact"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/contact no service_view",
+  "ok": true,
+  "detail": 0
+ },
+ {
+  "section": "3-analytics",
+  "name": "/contact GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/privacy hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/privacy exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/privacy page_view.page_path",
+  "ok": true,
+  "detail": "/privacy"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/privacy page_view.page_title non-empty",
+  "ok": true,
+  "detail": "Privacy Policy | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/privacy page_title matches served <title>",
+  "ok": true,
+  "detail": "Privacy Policy | Impact - Audio & Media vs Privacy Policy | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/privacy page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/privacy"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/privacy no service_view",
+  "ok": true,
+  "detail": 0
+ },
+ {
+  "section": "3-analytics",
+  "name": "/privacy GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services page_view.page_path",
+  "ok": true,
+  "detail": "/services"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services page_view.page_title non-empty",
+  "ok": true,
+  "detail": "Services | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services page_title matches served <title>",
+  "ok": true,
+  "detail": "Services | Impact - Audio & Media vs Services | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/services"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services no service_view",
+  "ok": true,
+  "detail": 0
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/church-av hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/church-av exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/church-av page_view.page_path",
+  "ok": true,
+  "detail": "/services/church-av"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/church-av page_view.page_title non-empty",
+  "ok": true,
+  "detail": "Church AV & Ministry Support | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/church-av page_title matches served <title>",
+  "ok": true,
+  "detail": "Church AV & Ministry Support | Impact - Audio & Media vs Church AV & Ministry Support | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/church-av page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/services/church-av"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/church-av one service_view=church_av",
+  "ok": true,
+  "detail": [
+   "church_av"
+  ]
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/church-av GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/events hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/events exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/events page_view.page_path",
+  "ok": true,
+  "detail": "/services/events"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/events page_view.page_title non-empty",
+  "ok": true,
+  "detail": "Event Production | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/events page_title matches served <title>",
+  "ok": true,
+  "detail": "Event Production | Impact - Audio & Media vs Event Production | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/events page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/services/events"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/events one service_view=events",
+  "ok": true,
+  "detail": [
+   "events"
+  ]
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/events GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/systems hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/systems exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/systems page_view.page_path",
+  "ok": true,
+  "detail": "/services/systems"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/systems page_view.page_title non-empty",
+  "ok": true,
+  "detail": "AV Systems Integration | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/systems page_title matches served <title>",
+  "ok": true,
+  "detail": "AV Systems Integration | Impact - Audio & Media vs AV Systems Integration | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/systems page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/services/systems"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/systems one service_view=systems",
+  "ok": true,
+  "detail": [
+   "systems"
+  ]
+ },
+ {
+  "section": "3-analytics",
+  "name": "/services/systems GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/work hostname gate open",
+  "ok": true,
+  "detail": "www.impactaudiomedia.com"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/work exactly one page_view",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "/work page_view.page_path",
+  "ok": true,
+  "detail": "/work"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/work page_view.page_title non-empty",
+  "ok": true,
+  "detail": "Our Work | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/work page_title matches served <title>",
+  "ok": true,
+  "detail": "Our Work | Impact - Audio & Media vs Our Work | Impact - Audio & Media"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/work page_location has no query string",
+  "ok": true,
+  "detail": "http://www.impactaudiomedia.com/work"
+ },
+ {
+  "section": "3-analytics",
+  "name": "/work no service_view",
+  "ok": true,
+  "detail": 0
+ },
+ {
+  "section": "3-analytics",
+  "name": "/work GA collection blocked (attempts), none delivered",
+  "ok": true,
+  "detail": "attempts=1 delivered=0"
+ },
+ {
+  "section": "4-contact",
+  "name": "idle state renders form, no alert, submit ready",
+  "ok": true,
+  "detail": {
+   "alert": false,
+   "form": true,
+   "submitLabel": "Send Inquiry"
+  }
+ },
+ {
+  "section": "4-contact",
+  "name": "success state: heading",
+  "ok": true,
+  "detail": "Thanks for reaching out!"
+ },
+ {
+  "section": "4-contact",
+  "name": "success state: confirmation copy + reset control present",
+  "ok": true,
+  "detail": {
+   "successBody": true,
+   "submitAnother": true
+  }
+ },
+ {
+  "section": "4-contact",
+  "name": "success state: form replaced",
+  "ok": true,
+  "detail": true
+ },
+ {
+  "section": "3-analytics",
+  "name": "contact_form_start fired exactly once",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "contact_form_start.entry_field is a real field",
+  "ok": true,
+  "detail": "name"
+ },
+ {
+  "section": "3-analytics",
+  "name": "generate_lead exactly once for delivered",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "no inquiry_failed on delivered",
+  "ok": true,
+  "detail": 0
+ },
+ {
+  "section": "3-analytics",
+  "name": "generate_lead.project_type is categorical",
+  "ok": true,
+  "detail": "event"
+ },
+ {
+  "section": "3-analytics",
+  "name": "generate_lead.inquiry_ref carries the reference",
+  "ok": true,
+  "detail": "inq_verify_delivered"
+ },
+ {
+  "section": "4-contact",
+  "name": "error state renders role=alert banner",
+  "ok": true,
+  "detail": "We could not deliver your message right now. Please email us directly at hello@i"
+ },
+ {
+  "section": "4-contact",
+  "name": "error state keeps the form",
+  "ok": true,
+  "detail": false
+ },
+ {
+  "section": "4-contact",
+  "name": "error banner exposes mailto fallback button",
+  "ok": true,
+  "detail": {
+   "cta": "contact_error_mailto_fallback",
+   "surface": "error_banner",
+   "destination": "mailto",
+   "text": "Email this inquiry instead"
+  }
+ },
+ {
+  "section": "4-contact",
+  "name": "contact content: 0 text nodes below 4.5:1 in idle/success/error",
+  "ok": true,
+  "detail": "idle: 1/33 below 4.5:1 page-wide; 0/31 outside nav; 1 node(s) over a background-image | success: 1/22 below 4.5:1 page-wide; 0/20 outside nav; 1 node(s) over a background-image | error: 1/38 below 4.5:1 page-wide; 0/36 outside nav; 1 node(s) over a background-image"
+ },
+ {
+  "section": "4-contact",
+  "name": "whole page: 0 text nodes below 4.5:1 in idle/success/error",
+  "ok": false,
+  "detail": "idle=1, success=1, error=1"
+ },
+ {
+  "section": "4-contact",
+  "name": "mailto fallback navigated to a mailto: URL",
+  "ok": true,
+  "detail": "mailto:hello@impactaudiomedia.com?subject=Inquiry%3A%20Event%20Production%20%E2%80%94%20Marcus%20Delacroix&body=Name%3A%…"
+ },
+ {
+  "section": "4-contact",
+  "name": "mailto is fully formed",
+  "ok": true,
+  "detail": {
+   "to": "hello@impactaudiomedia.com",
+   "subjectHasName": true,
+   "subjectHasProjectType": true,
+   "bodyHasName": true,
+   "bodyHasOrg": true,
+   "bodyHasEmail": true,
+   "bodyHasPhone": true,
+   "bodyHasDetails": true,
+   "bodyHasReference": true
+  }
+ },
+ {
+  "section": "4-contact",
+  "name": "email_click fired on the fallback",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "generate_lead is ZERO for a 502",
+  "ok": true,
+  "detail": 0
+ },
+ {
+  "section": "3-analytics",
+  "name": "inquiry_failed exactly once for a 502",
+  "ok": true,
+  "detail": 1
+ },
+ {
+  "section": "3-analytics",
+  "name": "inquiry_failed.failure_code + http_status",
+  "ok": true,
+  "detail": {
+   "form_id": "contact_main",
+   "failure_code": "provider_unavailable",
+   "http_status": 502,
+   "page_slug": "contact"
+  }
+ },
+ {
+  "section": "3-analytics",
+  "name": "no PII in the event stream",
+  "ok": true,
+  "detail": "57 values scanned, 0 hits"
+ },
+ {
+  "section": "3-analytics",
+  "name": "event names are within the reviewed set",
+  "ok": true,
+  "detail": [
+   "page_view",
+   "contact_form_start",
+   "generate_lead",
+   "inquiry_failed",
+   "email_click"
+  ]
+ }
+]
