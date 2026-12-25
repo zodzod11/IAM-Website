@@ -4,7 +4,7 @@
 **Preview audited:** https://iam-website-ten.vercel.app/
 **Repository:** `website/` — Next.js 16.4 (App Router, Turbopack), Tailwind v4
 **Date:** 24 December 2026
-**Status:** code-ready; **not deployed** — see §7 for the two configuration items that must land before the form works in production.
+**Status:** **deployed** to the Vercel production alias on 24 Dec 2026 (`main` = `4bb5b80`). Custom domain not yet switched — §7. Form delivery still blocked on Resend domain verification.
 
 ---
 
@@ -101,7 +101,10 @@ src/components/sections/WhyIAM.tsx       icons
 
 The "before" set confirms B1 directly: `Services &dtrif;` is visible in the header of every page.
 
-**"After" screenshots could not be produced in this environment.** `next build` (Turbopack) hangs indefinitely here and `next build --webpack` fails on a missing module in the local pnpm tree; `next dev` never binds a port. Everything else was verified statically (see §5). **After-deploy capture is the first item on the launch checklist in §7.**
+`website/_launch-audit/after/` — captured from the live deployment after the merge:
+`home.png`, `home-m.png`, `events.png`, `church.png`, `church-m.png`.
+
+Local builds could not run in the authoring environment (Turbopack hung; webpack hit a missing module), so the screenshots were captured **post-deploy** rather than locally. The Vercel build is the production build of record and completed successfully.
 
 ---
 
@@ -117,7 +120,13 @@ The "before" set confirms B1 directly: `Services &dtrif;` is visible in the head
 | Internal economics / credentials in client code | manual review of edited files | none; only `process.env` reads |
 | Link targets | every `href` in edited files points to an existing route or `mailto:` | Pass |
 | Route inventory unchanged | 9 routes + 1 API | No new/removed |
-| Production build | Turbopack + webpack, local | **Blocked by environment** (see §4) |
+| Production build | Vercel (commit 4bb5b80) | **Pass** — deployed and serving |
+| Nav entity fixed in production | fetched live HTML | `&dtrif;` absent; inline SVG chevron present |
+| Pricing removed in production | fetched `/services/events` | no `$1,250` / `$5,500` |
+| Testimonial removed in production | fetched `/contact` | quote absent |
+| Ministry Care present | fetched `/services/church-av` | section present |
+| robots.txt / sitemap.xml | fetched | both serve; correctly point at the deployment URL |
+| Local production build | Turbopack + webpack | Blocked by environment — superseded by the Vercel build |
 | Lighthouse / Core Web Vitals | requires a running build | Not run |
 | Form end-to-end delivery | requires deployed env + verified domain | **Not run** — §7 |
 
