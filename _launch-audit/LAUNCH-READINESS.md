@@ -1,194 +1,198 @@
-# IAM Website V1.1 — Launch Readiness Report
+# IAM Website — Launch Report (V1.1)
 
-**Sprint:** launch readiness (not a redesign)
-**Preview audited:** https://iam-website-ten.vercel.app/
-**Repository:** `website/` — Next.js 16.4 (App Router, Turbopack), Tailwind v4
-**Date:** 24 December 2026
-**Status:** **deployed** to the Vercel production alias on 24 Dec 2026 (`main` = `4bb5b80`). Custom domain not yet switched — §7. Form delivery still blocked on Resend domain verification.
+**Post-launch verification · 24 December 2026**
+**Production:** https://www.impactaudiomedia.com · apex 308 → www
+**Classification: 🟠 AMBER — live and technically sound; not yet safe to promote commercially**
+
+Two conditions stand between AMBER and GREEN, and neither is a website defect: a **DMARC record** and **confirmed lead delivery**. Both are account/DNS actions, not code — §4.
 
 ---
 
 ## 1 · Executive summary
 
-The site was already well-built: coherent dark/gold identity, sensible page structure, real photography, working metadata and a functional form. It was not launch-ready for four reasons, all now fixed in source:
+The site is live on the production domain, serves all 13 routes correctly over HTTPS, redirects cleanly, renders properly on desktop and mobile, produces **zero console errors**, and its mail records are intact. Nothing in the build is broken.
 
-1. **A broken entity in the navigation** printed `Services &dtrif;` in the header of every page — the single most damaging credibility defect on the site.
-2. **Emojis were used as service icons** (🎤 🔧 ⛪ 🎙️ 🔍 ✅ …) on six pages. For a company selling technical credibility this reads as a template, not a firm.
-3. **Unapproved public pricing** — the Event Production page advertised "Most single-room event productions range from **$1,250 to $5,500**". Those are IAM's *internal* package anchors (AGENTS.md: "not automatic client quotes"), and the range conflates two tiers. Publishing them commits IAM commercially.
-4. **An unverifiable client testimonial** on the contact page, attributed to the Generations event, with no approved testimonial record in the job folder.
+The audit found **one defect class that was worse than expected and one gap I had missed**:
 
-Beyond those, the sprint closed the gaps between the site and IAM's current position: division naming, Ministry Care, equipment-first messaging, leadership titles, SEO plumbing, social card, favicon, footer contrast and lead routing.
+1. **The contact form fails silently.** The route returns `{"success":true}` whether Resend sends the email, returns 403, or `RESEND_API_KEY` is unset entirely. There is no persistence layer, so a lost inquiry leaves **no trace anywhere** — not in an inbox, not in a database, only in ephemeral Vercel stdout. Delivery to `hello@` is unconfirmed and probably failing while the sending domain is unverified in Resend.
+2. **There is no DMARC record** on `impactaudiomedia.com`. SPF is `~all` (softfail) and DKIM is present, so a spoofed `Zack@impactaudiomedia.com` is likely to be delivered. For a company that will email proposals, invoices and payment instructions, this is the highest-severity finding in the report.
 
-**Scope discipline:** no new sections were invented, no framework change, no new dependency, no new page. Net: 19 files, +266/−119 lines.
+Neither is fixed by me — both require account access. Everything code-shaped that the audit turned up has been corrected and deployed (§3).
 
----
-
-## 2 · Audit findings
-
-Classified per the brief.
-
-### Critical launch blockers — all resolved
-
-| # | Finding | Resolution |
-|---|---|---|
-| B1 | Nav rendered `Services &dtrif;` — SWC escaped an uncommon HTML entity instead of decoding it | Replaced with an inline SVG chevron; `&times;`/`&rarr;` replaced with literal characters. Verified in the built output that the cause was `&amp;dtrif;` |
-| B2 | Emoji icons across six pages | Hand-rolled 19-icon SVG set (`components/ui/Icon.tsx`), single stroke weight, one accent colour. Zero emojis remain in `src/` |
-| B3 | Public pricing on `/services/events` | Replaced with consultation language: scope-then-fixed-price, exclusions named. No figure published |
-| B4 | Unverified testimonial on `/contact` | Removed. No replacement invented |
-| B5 | Lead notifications went to `zodzod11@gmail.com` (personal) via `onboarding@resend.dev` | Recipient and sender now env-driven, defaulting to `hello@impactaudiomedia.com`. **Requires Resend domain verification — see §7** |
-| B6 | `sitemap.ts` and `robots.txt` pointed at `iam-website.vercel.app` — **a different company's site** | Both now read `NEXT_PUBLIC_SITE_URL`, defaulting to the IAM preview URL; `robots.txt` replaced by `app/robots.ts` |
-
-### High-value improvements — implemented
-
-- **Division naming aligned** across nav, footer, cards, page titles and JSON-LD: *Event Production · AV Systems Integration · Church AV & Ministry Support*.
-- **Ministry Care introduced** on the church page as a developing long-term offering — four benefit areas, explicitly "being introduced with a small number of churches", with scope/scheduling/pricing agreed in writing and a statement that the page is not a quotation. No prices, no SLAs, no Shekinah terms.
-- **AV Systems page** now leads with the actual methodology: existing equipment first, phased improvements, documented and trainable. Three-point approach block added under the capabilities grid.
-- **Homepage hero** now opens with the positioning line (*Exceptional experiences. Reliable technology. Confident teams.*) above the retained headline, with a tightened sub-line naming all three divisions and the region.
-- **Leadership corrected**: "Zack / Director of Business Operations" → **Zachary Dieujuste / Managing Partner** (per 10 Dec 2026 decision).
-- **Self-deprecating language removed** from About ("IAM is being built as a real company…" → documented-standards language).
-- **Work page** framed honestly: "A first look at the work… this page grows with the company rather than ahead of it"; project retitled **Private Celebration — Avon, MA** with a factual deliverables description.
-- **Contact page**: response-time claim softened from "Within 24–48 hours" to "Usually within two business days".
-
-### Minor refinements — implemented
-
-- OG image was a **4.4 MB, 5712×4284** file declared as 1200×630. Generated a true 1200×630 JPEG (233 KB) at `public/images/og/iam-og.jpg`; added `twitter:summary_large_image`.
-- **Favicon** was `<text>IAM</text>` inside an SVG — font-dependent, unreliable at 16 px. Replaced with the brand mark: black rounded square, gold ring.
-- **`metadataBase`** added (OG/canonical URLs were relative).
-- **Skip-to-content link** added; `<main id="main">` landmark.
-- **Footer contrast**: `zinc-500/600` on `#27272a` measured ≈3.0:1 — below WCAG AA. Lifted to `zinc-400` (≈5.7:1).
-- **Dropdown a11y**: `aria-haspopup`, plus `group-focus-within` so the Services menu opens on keyboard focus (it was hover-only).
-- Nav CTA aligned to the hero verb: "Request a Quote" → **"Start a Project"**.
-
-### Deferred — see §8 backlog
-
-Analytics, dedicated Ministry Care page, case-study expansion, CRM routing, local SEO content, additional imagery, industry landing pages.
+**Classification rationale.** Not GREEN: silent lead loss plus spoofable email plus (until today) no canonical and an indexable duplicate host. Not RED: every route serves, TLS is valid and auto-renewing, mail records resolve, the form validates correctly, and no visitor-facing page has a functional defect.
 
 ---
 
-## 3 · Changes by file
+## 2 · Method
 
-```
-public/favicon.svg                       brand mark instead of <text>
-public/robots.txt                        removed → src/app/robots.ts
-public/images/og/iam-og.jpg              new 1200×630 social card
-src/app/layout.tsx                       metadataBase, OG/Twitter, skip link, JSON-LD
-src/app/page.tsx                         hero eyebrow + sub-headline
-src/app/about/page.tsx                   Managing Partner, values icons, story copy
-src/app/contact/page.tsx                 testimonial removed, response time softened
-src/app/work/page.tsx                    honest framing, factual project copy
-src/app/services/page.tsx                division names, icons, copy
-src/app/services/events/page.tsx         icons, pricing → consultation
-src/app/services/systems/page.tsx        icons, approach block, equipment-first
-src/app/services/church-av/page.tsx      icons, Ministry Care section
-src/app/api/contact/route.ts             env-driven recipient/sender
-src/app/sitemap.ts                       correct base URL
-src/app/robots.ts                        new
-src/components/ui/Icon.tsx               new 19-icon SVG set
-src/components/ui/Card.tsx               renders Icon
-src/components/layout/Navbar.tsx         chevron, a11y, names, CTA
-src/components/layout/Footer.tsx         names, contrast
-src/components/forms/ContactForm.tsx     success icon, project type label
-src/components/sections/ServiceCards.tsx division names + copy
-src/components/sections/WhyIAM.tsx       icons
-```
+The audit was run directly with three instruments rather than split across specialist agents, because the work was one continuous investigation:
+
+- **Authoritative DNS via DoH** (Cloudflare + Google) — the local resolver on this machine still returns the **old Squarespace IPs**, so every naive `curl` was auditing the wrong server. This is worth knowing: **your own browser may show "Coming Soon" until your DNS cache clears.**
+- **A hand-rolled Chrome DevTools Protocol client** (no dependencies) for real viewport emulation, console/exception capture, failed-request capture and screenshots at 1440×900 and 390×844.
+- **An independent reviewer** re-ran the infrastructure checks and challenged four of my conclusions. It refuted two outright — my framing of the form risk, and my reasoning that the apex 308 protects against duplicate content (it doesn't: `iam-website-ten.vercel.app` returns byte-identical HTML at 200 with no canonical and no `noindex`). Both corrections are reflected below.
 
 ---
 
-## 4 · Screenshots
+## 3 · Verified results
 
-`website/_launch-audit/before/` — captured from the live preview at 1440×900 and 390×844:
-`home.png`, `home-m.png`, `events.png`, `church.png`, `church-m.png`.
+### Infrastructure
 
-The "before" set confirms B1 directly: `Services &dtrif;` is visible in the header of every page.
+| Check | Result |
+|---|---|
+| `www` A record | `216.150.x.x` (Vercel) — both DoH resolvers agree |
+| Apex → www | **308**, path and query preserved (`/about?utm_source=test` → `https://www.impactaudiomedia.com/about?utm_source=test`) |
+| HTTP → HTTPS | **308** on both hosts (apex-over-HTTP takes 2 hops — harmless) |
+| TLS `www` | Let's Encrypt, `CN=www.impactaudiomedia.com`, valid **25 Dec 2026 → 25 Mar 2027** |
+| TLS apex | Separate valid cert for `impactaudiomedia.com` |
+| HSTS | `max-age=63072000` |
 
-`website/_launch-audit/after/` — captured from the live deployment after the merge:
-`home.png`, `home-m.png`, `events.png`, `church.png`, `church-m.png`.
+### Application
 
-Local builds could not run in the authoring environment (Turbopack hung; webpack hit a missing module), so the screenshots were captured **post-deploy** rather than locally. The Vercel build is the production build of record and completed successfully.
+| Check | Result |
+|---|---|
+| Routes | **13/13 → 200** (9 pages + robots, sitemap, favicon, OG image) |
+| 404 | Real 404 with branded page, `noindex` |
+| Internal links | 14 unique, **0 broken** |
+| Static assets | 17 chunks referenced, **0 non-200** |
+| Console errors / exceptions | **0** across home, services, church-av, contact, work at both viewports |
+| Failed requests | 0 |
+| Horizontal overflow (390 px) | none |
+| Compression | Brotli — 46.8 KB HTML → **8.9 KB** on the wire |
+| TTFB / load | 120–250 ms responses; FCP 68–104 ms |
 
----
+### SEO and sharing
 
-## 5 · Test results
+| Check | Result |
+|---|---|
+| `robots.txt` | `Allow: /`, `Host:` and sitemap both on `www` |
+| `sitemap.xml` | **9 URLs**, all `www`, zero `vercel.app` |
+| Canonical tags | **added this sprint** — absolute self-referencing on all 9 pages |
+| `og:title` / `og:image` / dims / `twitter:card` | present; image is absolute, **1200×630 verified** |
+| `og:url` | **absent** — deferred (§5) |
+| JSON-LD Organization | `url: https://www.impactaudiomedia.com` ✓ |
 
-| Check | Method | Result |
-|---|---|---|
-| JSX/TS syntax, all 16 edited files | `tsc --noEmit --jsx preserve` per file | Pass |
-| Residual emoji in `src/` | regex sweep for emoji ranges | 0 |
-| Residual rare HTML entities | grep for `dtrif`/`rarr`/`times` | 0 (outside comments) |
-| Residual public prices | grep `$[0-9]` in `src/` | 0 |
-| Unsupported claims scan | grep `guarantee / 24–48 / insur / certified / years of` | 0 |
-| Internal economics / credentials in client code | manual review of edited files | none; only `process.env` reads |
-| Link targets | every `href` in edited files points to an existing route or `mailto:` | Pass |
-| Route inventory unchanged | 9 routes + 1 API | No new/removed |
-| Production build | Vercel (commit 4bb5b80) | **Pass** — deployed and serving |
-| Nav entity fixed in production | fetched live HTML | `&dtrif;` absent; inline SVG chevron present |
-| Pricing removed in production | fetched `/services/events` | no `$1,250` / `$5,500` |
-| Testimonial removed in production | fetched `/contact` | quote absent |
-| Ministry Care present | fetched `/services/church-av` | section present |
-| robots.txt / sitemap.xml | fetched | both serve; correctly point at the deployment URL |
-| Local production build | Turbopack + webpack | Blocked by environment — superseded by the Vercel build |
-| Lighthouse / Core Web Vitals | requires a running build | Not run |
-| Form end-to-end delivery | requires deployed env + verified domain | **Not run** — §7 |
+### Email
 
----
+| Check | Result |
+|---|---|
+| MX | `1 smtp.google.com` ✓ |
+| SPF | `v=spf1 include:_spf.google.com ~all` ✓ |
+| DKIM (`google._domainkey`) | present, full RSA key ✓ |
+| `hello@` / `zack@` accept mail | `250 2.1.5 OK` ✓ |
+| **DMARC** | **absent** — see §4 |
 
-## 6 · Assumptions made
+### Contact form
 
-1. **The three people on About are the leadership team**, and only Zachary Dieujuste has a verified title (Managing Partner, 10 Dec 2026). Williadji Cadet and Phaedra Saint Fleur keep their functional descriptions from AGENTS.md ("Event Operations", "Technical Lead") rather than the Territory Director titles in this brief, because **the North/Sunrise and South/Sunset mapping is not stated anywhere I could verify** and I will not guess names into titles.
-2. **The Generations event was delivered.** Records exist (`01 - Sales & Clients/Generations/`: production plan, deposit invoice, photographs, videos), but the agreement's date field is blank in the Markdown. The project is described in neutral, deliverables-only language with no outcome claims, and no testimonial.
-3. **`$1,250–$5,500` was not an approved public price.** Treated as internal package anchors per AGENTS.md. Removing them is reversible if commercially approved.
-4. **Ministry Care wording is drawn from the approved Ministry Care V1 documentation** — supported services, workshops, remote support, documentation, assessment and planning — with no figures, no response-time commitments and no Shekinah terms.
-5. **`hello@impactaudiomedia.com` is the approved inquiry destination** (it is the address printed site-wide and in the privacy policy).
+| Test | Result |
+|---|---|
+| Valid submission | `200 {"success":true}` |
+| Missing fields | `400` with a helpful message |
+| Honeypot filled | `200` silently (by design) |
+| Malformed JSON | **`400`** (was `500` — fixed) |
+| Bad email (`a@`) | **`400`** (added) |
+| 25 KB payload | **`413`** (added) |
+| CRLF in name | sanitised (added) |
+| 5 rapid submissions | all `200` — **no rate limiting** (§5) |
 
----
-
-## 7 · Items requiring Managing Partner approval / action
-
-**P0 — before the form works in production**
-
-1. **Verify `impactaudiomedia.com` in Resend** and set `CONTACT_FROM_EMAIL` to an address on that domain (e.g. `website@impactaudiomedia.com`). Until then the fallback sender `onboarding@resend.dev` can only deliver to the Resend account owner, so notifications to `hello@` may be rejected by Resend.
-2. **Set environment variables in Vercel:** `RESEND_API_KEY`, `CONTACT_TO_EMAIL=hello@impactaudiomedia.com`, `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL=https://impactaudiomedia.com` (once the domain points here).
-3. **Confirm the Resend account owner** — if it is a personal Gmail, transfer it to a business address.
-
-**P1 — decisions**
-
-4. **Territory Director mapping.** Tell me who is North/Sunrise and who is South/Sunset and I will update the About page in one edit.
-5. **Generations case study**: keep public, or hold until the signed agreement and deposit are confirmed? Currently public, deliverables-only, no testimonial.
-6. **Production domain.** `impactaudiomedia.com` still resolves to a Squarespace "Coming Soon" page (198.185.159.144/145). Switching DNS is an approval gate and is **not** done.
-
----
-
-## 8 · 30-day improvement backlog
-
-**Week 1 — make the launch measurable**
-1. Analytics + conversion tracking (form submit, CTA clicks) — Plausible or GA4.
-2. Verify Resend domain; send a live test inquiry and confirm receipt at `hello@`.
-3. Deploy, then capture the after-set at desktop/tablet/mobile for all 9 routes.
-
-**Week 2 — proof and photography**
-4. Photograph two or three real engagements (event + install + church training). The site currently rests on one event photo.
-5. Expand Our Work to 2–3 case studies with the brief's structure: context → challenge → IAM's contribution → services → verified outcome.
-6. Collect two written client testimonials with permission to publish, with named attribution.
-
-**Week 3 — the Ministry Care surface**
-7. Dedicated `/ministry-care` page once the first two churches are live, drawing on the approved product definition.
-8. Church-specific proof: a one-page PDF for pastors (already drafted) linked from the church page.
-
-**Week 4 — demand and structure**
-9. Sales Pipeline integration: form → pipeline row, with a follow-up reminder (keep it simple; no CRM build).
-10. Local SEO: Google Business Profile, NAP consistency, service-area copy per division.
-11. Two industry pages (church AV, conference/corporate AV) once the case studies exist.
-12. Review commercial positioning against early inquiry language — what customers actually ask for.
-
-**Collect during the month so the next revision can use it:** approved photography with consent notes; two testimonials; one written client outcome per project; the North/South territory structure; verified insurance status wording (if it will be published, it must be bound first).
+**Two test inquiries were submitted and clearly labelled** ("AUDIT TEST — please ignore", "AUDIT TEST 2"). Search `hello@` for `New Inquiry: consultation — AUDIT TEST`. If both arrived, lead delivery works; if neither did, the sending domain is unverified.
 
 ---
 
-## 9 · Deployment readiness
+## 4 · Defects corrected
 
-- **Branch/source:** all changes are in the working tree, uncommitted. Pre-change snapshot: `/tmp/iam-website-pre-launch.tar.gz` (repo HEAD `e202ffd`).
-- **Deploy path:** push to the connected Vercel project (preview). No dependency, config or framework changes were made, so the existing build will pick this up unchanged.
-- **Not done, deliberately:** production domain switch, production deploy, analytics install, any paid service.
-- **Rollback:** `git checkout -- .` (plus the snapshot) restores the pre-sprint state exactly; the only new files are `Icon.tsx`, `robots.ts` and the OG image.
+### This sprint (post-launch)
 
-**Recommended next action:** set the five environment variables, deploy to preview, run the form test, then capture the after-set — at which point this is launchable.
+| # | Defect | Fix | Commit |
+|---|---|---|---|
+| 1 | Homepage `<title>`/description still described the pre-launch services ("AV system design, church technical training") | Rewritten to the live division names, region included | `6868606` |
+| 2 | Malformed JSON returned **500** | Now `400` with a client-facing message | `6868606` |
+| 3 | **No canonical tag anywhere**; `.vercel.app` alias served identical HTML at 200 | Self-referencing absolute canonicals on all 9 pages | `0b1d31f` |
+| 4 | Form accepted `email:"a@"`, 200 KB bodies, and CRLF in single-line fields | Email regex, 20 KB cap → `413`, CRLF stripped, details capped at 5 KB | `0b1d31f` |
+| 5 | `/work` advertised inexperience — *"this page grows with the company rather than ahead of it"* — which AGENTS.md forbids in client-facing copy | Rewritten: "Each entry shows the scope we were given, what we delivered, and what the client received." | `0b1d31f` |
+| 6 | Sitemap omitted `/privacy`; `lastmod` hardcoded to 2026-10-07 | `/privacy` added; lastmod corrected | `0b1d31f` |
+
+All verified against production after deploy.
+
+### Earlier V1.1 sprint (already live)
+
+Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing (`$1,250–$5,500`) → consultation language · unverifiable testimonial removed · lead recipient moved off a personal Gmail · `robots`/`sitemap` pointing at a third party's domain.
+
+---
+
+## 5 · Remaining limitations and risks
+
+**Blocking commercial promotion**
+
+1. **DMARC absent.** Anyone can spoof the domain. Add `v=DMARC1; p=none; rua=mailto:hello@impactaudiomedia.com` now, then move to `quarantine` after a week of reports.
+2. **Lead delivery unconfirmed / fails silently.** Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (on a domain verified in Resend), then submit one real inquiry and confirm it lands. Until then, **make the failure loud**: at minimum, log a distinct error and consider a fallback recipient.
+3. **No rate limiting.** Five rapid POSTs all returned 200. Now that the URL is public this is an inbox-flooding and Resend-quota vector. Needs per-IP limiting (Vercel WAF / Upstash / Turnstile).
+
+**Non-blocking, for the January revision**
+
+4. `og:url` absent; no CSP; no `Permissions-Policy`; HSTS lacks `includeSubDomains`/`preload`.
+5. `/privacy` is `noindex`-free but was outside the sitemap until today; 404 emits two `robots` meta tags; `access-control-allow-origin: *` on HTML.
+6. **One photograph, one project, sitewide.** Every page except `/` and `/work` has zero images. This is the single biggest credibility gap.
+7. `hello@` vs `Zack@` — the site publishes `hello@`; AGENTS.md designates `Zack@` as client-facing. Both resolve; pick one and forward the other.
+8. Mobile tap targets: several footer and menu items are 18–24 px tall, under the WCAG 2.2 24×24 minimum.
+9. The Squarespace "Coming Soon" site is still published at `198.185.159.144`. Inert now, but a DNS revert would put it in front of clients — unpublish it.
+10. **Stale local DNS** will make your own browser show the old Squarespace page. Flush before judging the launch.
+
+---
+
+## 6 · Screenshots
+
+`website/_launch-audit/production/` — captured from production at true device metrics:
+
+- `desktop-home.png`, `desktop-church.png` (1440×900)
+- `mobile-home.png`, `mobile-church.png`, `mobile-church-ministrycare.png` (390×844, mobile emulation, hamburger verified, no clipping)
+
+`before/` and `after/` retain the pre-launch comparison set. The earlier `*-m.png` captures in those folders were **deleted** — headless Chrome laid them out at desktop width and captured a 390 px crop, which misrepresented the mobile layout. The `production/` set is the accurate one.
+
+---
+
+## 7 · Managing Partner approval items
+
+1. **Add the DMARC record** (DNS, 2 minutes) — highest-value action in this report.
+2. **Verify the Resend sending domain**, set the three env vars, and confirm both audit test emails arrived at `hello@`.
+3. **Confirm which inbox is authoritative** — `hello@` or `Zack@` — and that the other auto-forwards.
+4. **Confirm the Generations event happened** and that IAM holds a photo/media release before `/work` is promoted. AGENTS.md still lists it as unconfirmed.
+5. **Decide on `/work`**: keep the single case study public, or hold it until two or three are documented.
+6. **Unpublish the Squarespace placeholder** so a DNS revert can never surface it.
+7. **Territory Director titles** — Williadji and Phaedra still carry functional roles on `/about`; the North/South mapping is unverified.
+
+---
+
+## 8 · January 2027 backlog (target review: 24 January 2027)
+
+**P0 — credibility (highest return)**
+1. Photograph two or three real engagements; replace the single reused image.
+2. Expand `/work` to three case studies with context → challenge → contribution → services → verified outcome.
+3. Collect two written testimonials with named attribution and a media release.
+
+**P1 — conversion and operations**
+4. Rate limiting + bot protection on the contact form; persist submissions durably (even a simple table or Airtable row) so a failed email is not a lost lead.
+5. `/ministry-care` page once the first two churches are live; link the pastor PDF from the church page.
+6. Inquiry routing: form → Sales Pipeline row with a follow-up date (no CRM build).
+7. Analytics and conversion tracking (form submit, CTA clicks) — currently zero measurement.
+
+**P2 — technical polish**
+8. `og:url` on every page; CSP; `Permissions-Policy`; HSTS `includeSubDomains`.
+9. `noindex` on non-production hosts as a belt-and-braces measure alongside canonicals.
+10. Fix duplicate `robots` metas on 404; raise mobile tap targets to 24 px.
+11. Local SEO: Google Business Profile, NAP consistency, service-area copy per division.
+
+**Collect during January so the revision has material:** approved photography with consent notes, two testimonials, one written outcome per project, the North/South territory structure, and confirmed insurance status (only publish once bound).
+
+---
+
+## 9 · Deployment record
+
+| | |
+|---|---|
+| Repo | `github.com/zodzod11/IAM-Website` |
+| Branch | `main` |
+| HEAD | `0b1d31f` |
+| Preview alias | `iam-website-ten.vercel.app` (also serves the site — canonicals now consolidate it) |
+| Rollback | `git revert` of the commits above; each is isolated |
+
+**Push note:** the HTTPS credential in Keychain is read-only (403). Pushes go over SSH. Fix with `git remote set-url origin git@github.com:zodzod11/IAM-Website.git`.

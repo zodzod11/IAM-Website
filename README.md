@@ -12,7 +12,11 @@ AV systems, and technical training company serving New England.
 | Styling | Tailwind CSS v4 |
 | Package Manager | pnpm |
 | Form Backend | Next.js API Route + Resend |
-| Deployment | Vercel (recommended) |
+| Deployment | Vercel — **live** |
+| Production URL | https://www.impactaudiomedia.com (apex 308 → www) |
+| DNS | Squarespace (`nsc1–4.squarespacedns.com`) |
+| Email | Google Workspace — MX/SPF/DKIM must not be disturbed by DNS changes |
+| Repo | github.com/zodzod11/IAM-Website (`main` deploys production) |
 
 ## Quick Start
 
