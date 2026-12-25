@@ -16,10 +16,10 @@ export function CTASection() {
           We&rsquo;ll follow up with a clear plan and a straightforward quote.
         </p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center">
-          <Button href="/contact" variant="primary" size="lg">
+          <Button href="/contact" variant="primary" size="lg" cta="prefooter_request_consultation" surface="prefooter_cta">
             Request a Consultation
           </Button>
-          <Button href="mailto:hello@impactaudiomedia.com" variant="ghost" size="lg">
+          <Button href="mailto:hello@impactaudiomedia.com" variant="ghost" size="lg" cta="prefooter_email_hello" surface="prefooter_cta">
             hello@impactaudiomedia.com
           </Button>
         </div>

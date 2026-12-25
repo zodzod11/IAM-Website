@@ -1,7 +1,8 @@
 "use client";
 
 import { Icon } from "@/components/ui/Icon";
-import { useState } from "react";
+import { track } from "@/lib/analytics";
+import { useRef, useState } from "react";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -105,6 +106,25 @@ export function ContactForm() {
   const [errorMessage, setErrorMessage] = useState("");
   const [errorRef, setErrorRef] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormData, string>>>({});
+  const formStartRef = useRef(false);
+  const submittingRef = useRef(false);
+
+  /**
+   * Fires once per form instance on the first field interaction. Only the
+   * field *name* is reported — never its value.
+   */
+  function handleFormStart(e: React.FocusEvent<HTMLFormElement>) {
+    if (formStartRef.current) return;
+    const el = e.target as HTMLElement | null;
+    const field = el?.getAttribute("name") || el?.id || "unknown";
+    if (field === "honeypot") return;
+    formStartRef.current = true;
+    track("contact_form_start", {
+      form_id: "contact_main",
+      entry_field: field,
+      page_slug: "contact",
+    });
+  }
 
   function updateField(field: keyof FormData, value: string) {
     setData((prev) => ({ ...prev, [field]: value }));
@@ -127,18 +147,29 @@ export function ContactForm() {
     if (data.details.trim().length < 10) errors.details = "Please include at least a brief description";
 
     setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      track("form_validation_error", {
+        form_id: "contact_main",
+        invalid_fields: Object.keys(errors).join(","),
+        page_slug: "contact",
+      });
+    }
     return Object.keys(errors).length === 0;
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (state === "submitting") return; // guard against double submit
+    // Ref, not state: a state check is not synchronous, so two clicks
+    // dispatched in the same task could both pass it and both become leads.
+    if (submittingRef.current) return;
+    if (state === "submitting") return;
 
     setErrorMessage("");
     setErrorRef("");
 
     if (!validate()) return;
 
+    submittingRef.current = true;
     setState("submitting");
 
     try {
@@ -163,16 +194,55 @@ export function ContactForm() {
               ? "Too many submissions. Please wait a moment and try again."
               : "We could not send your inquiry. Please use the email button below."),
         );
+        // A closed pipeline, not a lead. Never counted as a conversion.
+        track("inquiry_failed", {
+          form_id: "contact_main",
+          failure_code: json?.code ?? "unhandled",
+          http_status: res.status,
+          page_slug: "contact",
+        });
+        submittingRef.current = false;
         return;
       }
 
+      // `accepted` is the honeypot path: the visitor sees the normal
+      // success state, but a bot must never become a lead in the data.
+      if (json.code !== "delivered") {
+        track("inquiry_suppressed", {
+          form_id: "contact_main",
+          suppression_reason: "honeypot",
+          page_slug: "contact",
+        });
+        setState("success");
+        setData(INITIAL_DATA);
+        submittingRef.current = false;
+        return;
+      }
+
+      // The only lead conversion in the site. The provider accepted the
+      // message; independent delivery confirmation still comes from the
+      // inbox, not from this event.
+      track("generate_lead", {
+        form_id: "contact_main",
+        project_type: data.projectType,
+        inquiry_ref: json.ref ?? "",
+        page_slug: "contact",
+      });
       setState("success");
       setData(INITIAL_DATA);
+      submittingRef.current = false;
     } catch {
       setState("error");
       setErrorMessage(
         "Could not reach the server. Use the email button below — your message is preserved.",
       );
+      track("inquiry_failed", {
+        form_id: "contact_main",
+        failure_code: "network",
+        http_status: 0,
+        page_slug: "contact",
+      });
+      submittingRef.current = false;
     }
   }
 
@@ -203,7 +273,12 @@ export function ContactForm() {
   }
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
+    <form
+      className="flex flex-col gap-5"
+      onSubmit={handleSubmit}
+      onFocusCapture={handleFormStart}
+      noValidate
+    >
       {/* ── Honeypot — hidden from real users, visible to bots ── */}
       <div className="absolute left-[-9999px]" aria-hidden="true">
         <label htmlFor="honeypot">Do not fill this field</label>
@@ -223,6 +298,8 @@ export function ContactForm() {
         <Field label="Name" required error={fieldErrors.name}>
           <input
             type="text"
+            id="field-name"
+            name="name"
             required
             placeholder="Your name"
             value={data.name}
@@ -233,6 +310,8 @@ export function ContactForm() {
         <Field label="Organization">
           <input
             type="text"
+            id="field-organization"
+            name="organization"
             placeholder="Church, nonprofit, business, etc."
             value={data.organization}
             onChange={(e) => updateField("organization", e.target.value)}
@@ -246,6 +325,8 @@ export function ContactForm() {
         <Field label="Email" required error={fieldErrors.email}>
           <input
             type="email"
+            id="field-email"
+            name="email"
             required
             placeholder="you@organization.org"
             value={data.email}
@@ -256,6 +337,8 @@ export function ContactForm() {
         <Field label="Phone">
           <input
             type="tel"
+            id="field-phone"
+            name="phone"
             placeholder="(555) 123-4567"
             value={data.phone}
             onChange={(e) => updateField("phone", e.target.value)}
@@ -267,6 +350,8 @@ export function ContactForm() {
       {/* Project Type */}
       <Field label="Type of Project" required error={fieldErrors.projectType}>
         <select
+          id="field-project-type"
+          name="projectType"
           required
           value={data.projectType}
           onChange={(e) => updateField("projectType", e.target.value)}
@@ -285,6 +370,8 @@ export function ContactForm() {
         <Field label="Project / Event Date">
           <input
             type="date"
+            id="field-event-date"
+            name="eventDate"
             value={data.eventDate}
             onChange={(e) => updateField("eventDate", e.target.value)}
             className={INPUT_CLASS}
@@ -293,6 +380,8 @@ export function ContactForm() {
         <Field label="Expected Attendance">
           <input
             type="number"
+            id="field-attendees"
+            name="attendees"
             placeholder="Approximate guest count"
             value={data.attendees}
             onChange={(e) => updateField("attendees", e.target.value)}
@@ -304,6 +393,8 @@ export function ContactForm() {
       {/* Details */}
       <Field label="Tell Us About Your Project" required error={fieldErrors.details}>
         <textarea
+          id="field-details"
+          name="details"
           required
           rows={5}
           placeholder="Describe your event, AV needs, or training goals. Include venue info, equipment you already have, and any specific requirements."
@@ -321,12 +412,21 @@ export function ContactForm() {
           className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-4 text-sm text-accent"
         >
           <p>{errorMessage}</p>
-          <a
-            href={buildMailto(data, errorRef)}
+          {/* A button, not an <a>: the mailto carries the whole inquiry, and
+              GA4's automatic outbound-click measurement reads anchor hrefs.
+              Building the URL on click keeps form contents out of analytics. */}
+          <button
+            type="button"
+            data-cta="contact_error_mailto_fallback"
+            data-surface="error_banner"
+            data-destination="mailto"
+            onClick={() => {
+              window.location.href = buildMailto(data, errorRef);
+            }}
             className="mt-3 inline-flex items-center rounded bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover transition-all"
           >
             Email this inquiry instead
-          </a>
+          </button>
           <p className="mt-2 text-xs text-accent/80">
             Opens your mail app with this message filled in.
             {errorRef ? ` Reference: ${errorRef}.` : ""}

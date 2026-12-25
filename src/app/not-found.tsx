@@ -26,6 +26,8 @@ export default function NotFound() {
           </a>
           <a
             href="/contact"
+            data-cta="notfound_start_project"
+            data-surface="404"
             className="inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded border border-white/20 text-zinc-300 bg-transparent hover:bg-white/10 transition-all duration-200"
           >
             Contact Us

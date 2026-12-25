@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { InteractionTracking } from "@/components/analytics/InteractionTracking";
+import { VercelObservability } from "@/components/analytics/VercelObservability";
 import "./globals.css";
 
 const SITE_URL =
@@ -121,6 +124,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        {/* Measurement: GA4 is the only page-view source; Vercel is
+            traffic + performance only. Mounted once, here. */}
+        <GoogleAnalytics />
+        <InteractionTracking />
+        <VercelObservability />
       </body>
     </html>
   );

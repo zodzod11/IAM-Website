@@ -183,7 +183,7 @@ export default function ChurchAV() {
           </p>
 
           <div className="mt-8 text-center">
-            <Button href="/contact" variant="secondary" size="lg">
+            <Button href="/contact" variant="secondary" size="lg" cta="church_ask_ministry_care" surface="ministry_care">
               Ask about Ministry Care
             </Button>
           </div>
@@ -214,7 +214,7 @@ export default function ChurchAV() {
             commit.
           </p>
           <div className="mt-10">
-            <Button href="/contact" variant="primary" size="lg">
+            <Button href="/contact" variant="primary" size="lg" cta="church_strengthen_av_team" surface="section">
               Strengthen Your AV Team
             </Button>
           </div>
@@ -231,7 +231,7 @@ export default function ChurchAV() {
                 Tell us about your church, your team, and what you need help with.
               </p>
               <div className="mt-8">
-                <Button href="/contact" variant="primary" size="lg">
+                <Button href="/contact" variant="primary" size="lg" cta="church_schedule_consultation" surface="section">
                   Schedule an AV Ministry Consultation
                 </Button>
               </div>

@@ -44,13 +44,20 @@ export function Footer() {
             </h4>
             <ul className="mt-4 flex flex-col gap-2 text-sm text-zinc-400">
               <li>
-                <a href="/contact" className="hover:text-white transition-colors">
+                <a
+                  href="/contact"
+                  data-cta="footer_start_project"
+                  data-surface="footer"
+                  className="hover:text-white transition-colors"
+                >
                   Start a Project
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:hello@impactaudiomedia.com"
+                  data-cta="footer_email_hello"
+                  data-surface="footer"
                   className="hover:text-white transition-colors"
                 >
                   hello@impactaudiomedia.com

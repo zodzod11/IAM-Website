@@ -174,7 +174,7 @@ export default function About() {
             We would love to hear about your project. Tell us what you need.
           </p>
           <div className="mt-8">
-            <Button href="/contact" variant="primary" size="lg">
+            <Button href="/contact" variant="primary" size="lg" cta="about_get_in_touch" surface="section">
               Get in Touch
             </Button>
           </div>

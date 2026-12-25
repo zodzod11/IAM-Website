@@ -81,6 +81,34 @@ placeholder accent (#c8963e) until the final IAM brand palette is approved.
 pnpm dlx vercel
 ```
 
+## Measurement
+
+Two systems, deliberately narrow. Full evidence and rationale:
+`_launch-audit/ANALYTICS-V1.1.md`.
+
+| System | Role | Notes |
+|---|---|---|
+| Google Analytics 4 (`G-2D87VN5GLL`) | **Primary commercial measurement** | Loaded directly from `src/components/analytics/GoogleAnalytics.tsx`. No GTM — container `GTM-P92CZKQH` is unused on purpose; running both double-counts page views. |
+| Vercel Web Analytics + Speed Insights | Traffic and performance only | Gated to production hostnames; no custom events, so nothing is counted twice. |
+
+Rules the code enforces:
+
+- **One `page_view` per route.** `send_page_view: false` plus an explicit event; GA4's
+  enhanced-measurement "history changes" setting must stay **off**.
+- **`generate_lead` fires only when `/api/contact` returns `code: "delivered"`.**
+  Honeypot (`code: "accepted"`), validation failures, provider rejections and network
+  errors never count as leads.
+- **No PII leaves the browser.** `src/lib/analytics.ts` drops any parameter not on an
+  explicit allowlist and any string containing `@`. Page URLs are stripped of query
+  strings.
+- **Preview and localhost send nothing.** `analyticsAllowed()` requires a production
+  hostname; `NEXT_PUBLIC_GA_DEBUG=true` is a local-verification override for GA4 only.
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin; must be `https://www.impactaudiomedia.com` in production |
+| `NEXT_PUBLIC_GA_DEBUG` | `true` opens the GA gate on localhost for QA. Never set in Vercel Production |
+
 ## Contact form configuration
 
 The contact form posts to `/api/contact` and sends via Resend. It **fails honestly**: if configuration is missing it returns `503 misconfigured` rather than reporting a false success.

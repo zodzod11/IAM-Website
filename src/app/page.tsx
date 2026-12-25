@@ -43,12 +43,16 @@ export default function Home() {
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center">
             <a
               href="/contact"
+              data-cta="home_hero_start_project"
+              data-surface="hero"
               className="inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded bg-accent text-white hover:bg-accent-hover hover:-translate-y-0.5 transition-all duration-200"
             >
               Start a Project
             </a>
             <a
               href="/services"
+              data-cta="home_hero_explore_services"
+              data-surface="hero"
               className="inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded border border-white/20 text-zinc-300 bg-transparent hover:bg-white/10 transition-all duration-200"
             >
               Explore Our Services

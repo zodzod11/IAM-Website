@@ -105,7 +105,7 @@ export default function Work() {
             your event type or industry.
           </p>
           <div className="mt-8">
-            <Button href="/contact" variant="primary" size="lg">
+            <Button href="/contact" variant="primary" size="lg" cta="work_request_examples" surface="section">
               Request Examples
             </Button>
           </div>

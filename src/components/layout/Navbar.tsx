@@ -108,6 +108,8 @@ export function Navbar() {
         {/* ── Desktop CTA ──────────────────────────── */}
         <a
           href="/contact"
+          data-cta="nav_start_project"
+          data-surface="nav"
           className="hidden md:inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium rounded bg-accent text-white hover:bg-accent-hover transition-all duration-200"
         >
           Start a Project
@@ -192,6 +194,8 @@ export function Navbar() {
               <a
                 href="/contact"
                 onClick={close}
+                data-cta="nav_mobile_request_quote"
+                data-surface="nav_mobile"
                 className="flex w-full items-center justify-center py-4 text-base font-medium rounded bg-accent text-white"
               >
                 Request a Quote

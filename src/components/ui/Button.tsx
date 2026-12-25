@@ -7,6 +7,10 @@ type ButtonProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
   className?: string;
+  /** Stable, controlled id for analytics `cta_click`. */
+  cta?: string;
+  /** Where on the page the CTA sits, for analytics segmentation. */
+  surface?: string;
 };
 
 /**
@@ -28,6 +32,8 @@ export function Button({
   variant = "primary",
   size = "md",
   className = "",
+  cta,
+  surface,
 }: ButtonProps) {
   const baseClasses = [
     "inline-flex items-center justify-center gap-2 font-medium leading-none",
@@ -49,14 +55,19 @@ export function Button({
 
   if (href) {
     return (
-      <a href={href} className={baseClasses}>
+      <a
+        href={href}
+        className={baseClasses}
+        data-cta={cta}
+        data-surface={surface}
+      >
         {children}
       </a>
     );
   }
 
   return (
-    <button type="button" className={baseClasses}>
+    <button type="button" className={baseClasses} data-cta={cta} data-surface={surface}>
       {children}
     </button>
   );

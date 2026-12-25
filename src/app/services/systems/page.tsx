@@ -181,7 +181,7 @@ export default function AVSystems() {
             documentation, and training so you see the full picture.
           </p>
           <div className="mt-10">
-            <Button href="/contact" variant="primary" size="lg">
+            <Button href="/contact" variant="primary" size="lg" cta="systems_start_av_project" surface="section">
               Start an AV Project
             </Button>
           </div>
@@ -198,7 +198,7 @@ export default function AVSystems() {
             Let us assess your current setup and recommend a path forward.
           </p>
           <div className="mt-8">
-            <Button href="/contact" variant="primary" size="lg">
+            <Button href="/contact" variant="primary" size="lg" cta="systems_request_site_assessment" surface="section">
               Request a Site Assessment
             </Button>
           </div>

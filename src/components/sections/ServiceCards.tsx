@@ -40,7 +40,7 @@ export function ServiceCards() {
 
         <div className="mt-10 text-center">
           <p className="text-zinc-500 text-sm">
-            Not sure which fits? <a href="/contact" className="text-accent hover:underline">Tell us about your project.</a>
+            Not sure which fits? <a href="/contact" data-cta="home_cards_unsure" data-surface="inline" className="text-accent hover:underline">Tell us about your project.</a>
           </p>
         </div>
       </div>

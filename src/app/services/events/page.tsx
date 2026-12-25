@@ -146,7 +146,7 @@ export default function EventProduction() {
             We would rather quote accurately than quote low and renegotiate later.
           </p>
           <div className="mt-10">
-            <Button href="/contact" variant="primary" size="lg">
+            <Button href="/contact" variant="primary" size="lg" cta="events_get_quote" surface="section">
               Get an Event Quote
             </Button>
           </div>
@@ -164,7 +164,7 @@ export default function EventProduction() {
             to your needs.
           </p>
           <div className="mt-8">
-            <Button href="/contact" variant="primary" size="lg">
+            <Button href="/contact" variant="primary" size="lg" cta="events_start_project" surface="section">
               Start a Project
             </Button>
           </div>

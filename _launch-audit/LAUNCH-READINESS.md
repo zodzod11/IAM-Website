@@ -169,6 +169,10 @@ Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing
 
 **Moved out of this backlog and into that workstream:** analytics/conversion tracking (was P1 #7), inquiry routing to the Sales Pipeline (P1 #6), and all SEO-discoverability work (P2 #11).
 
+**Delivered 25 December 2026:** analytics/conversion tracking (P1 #7) is implemented and
+verified — see `ANALYTICS-V1.1.md`. Still open from that group: durable submission
+storage (P1 #4) and pipeline routing of form submissions (P1 #6).
+
 **P0 — credibility (highest return)**
 1. Photograph two or three real engagements; replace the single reused image.
 2. Expand `/work` to three case studies with context → challenge → contribution → services → verified outcome.
@@ -178,7 +182,7 @@ Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing
 4. Rate limiting + bot protection on the contact form; persist submissions durably (even a simple table or Airtable row) so a failed email is not a lost lead.
 5. `/ministry-care` page once the first two churches are live; link the pastor PDF from the church page.
 6. Inquiry routing: form → Sales Pipeline row with a follow-up date (no CRM build).
-7. Analytics and conversion tracking (form submit, CTA clicks) — currently zero measurement.
+7. ~~Analytics and conversion tracking (form submit, CTA clicks)~~ — **done 25 Dec 2026**; remaining follow-ups are the GA4 property toggles and a GA4↔Search Console link (`ANALYTICS-V1.1.md` §6).
 
 **P2 — technical polish**
 8. `og:url` on every page; CSP; `Permissions-Policy`; HSTS `includeSubDomains`.
@@ -187,6 +191,26 @@ Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing
 11. Local SEO: Google Business Profile, NAP consistency, service-area copy per division.
 
 **Collect during January so the revision has material:** approved photography with consent notes, two testimonials, one written outcome per project, the North/South territory structure, and confirmed insurance status (only publish once bound).
+
+---
+
+## 8a · Measurement sprint (25 December 2026)
+
+Full evidence in **`ANALYTICS-V1.1.md`**. Summary:
+
+| Workstream | State |
+|---|---|
+| GA4 `G-2D87VN5GLL` | **Configured and independently verified in a headless browser**; dashboard receipt pending. Direct gtag install — GTM `GTM-P92CZKQH` intentionally unused |
+| Vercel Web Analytics | Installed and gated to production hosts; Vercel dashboard toggle outstanding |
+| Vercel Speed Insights | Installed, same gate, same toggle; free tier, no add-on purchased |
+| Search Console | **Verified** — 9/9 sitemap URLs, canonicals and robots.txt confirmed live (no change needed) |
+| Privacy policy | Rewritten to match the deployed tools |
+| Contact form | **Resend sending domain now verified** — production returned `200 {code:"delivered"}` for a labelled test (`inq_732f52fdf5`). Inbox confirmation still with Zack |
+| Lead measurement | `generate_lead` fires only on provider acceptance; honeypot and failures excluded and tested |
+
+Account toggles that must be done or the numbers will be wrong: GA4 enhanced
+measurement "history changes" **off**, "outbound clicks" **off**, retention **14 months**,
+Vercel Analytics and Speed Insights **enabled** in the dashboard.
 
 ---
 

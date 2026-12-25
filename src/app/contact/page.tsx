@@ -64,6 +64,8 @@ export default function Contact() {
                     </span>
                     <a
                       href="mailto:hello@impactaudiomedia.com"
+                      data-cta="contact_page_email_inline"
+                      data-surface="aside"
                       className="text-accent hover:underline"
                     >
                       hello@impactaudiomedia.com
@@ -90,7 +92,7 @@ export default function Contact() {
                   Prefer to call or email instead?
                 </p>
                 <div className="mt-4">
-                  <Button href="mailto:hello@impactaudiomedia.com" variant="secondary" size="sm">
+                  <Button href="mailto:hello@impactaudiomedia.com" variant="secondary" size="sm" cta="contact_page_email" surface="aside">
                     Send an Email
                   </Button>
                 </div>
