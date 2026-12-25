@@ -2,7 +2,8 @@
 
 **Post-launch verification · 24 December 2026**
 **Production:** https://www.impactaudiomedia.com · apex 308 → www
-**Classification: 🟠 AMBER (revised 24 Dec — see §10) — live and honest; blocked only on account configuration**
+**Classification: 🟠 AMBER — live and honest; blocked only on account configuration (§11)**
+**Website development: PAUSED (§12). Marketing & Business Integration: 27 Dec – 5 Jan (§12). V1.2 review: 24 January 2027.**
 
 Two conditions stand between AMBER and GREEN, and neither is a website defect: a **DMARC record** and **confirmed lead delivery**. Both are account/DNS actions, not code — §4.
 
@@ -125,14 +126,14 @@ Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing
 
 1. **DMARC absent.** Anyone can spoof the domain. Add `v=DMARC1; p=none; rua=mailto:hello@impactaudiomedia.com` now, then move to `quarantine` after a week of reports.
 2. **Lead delivery requires configuration — now fails loudly.** As of §10 the form no longer reports false success: with `RESEND_API_KEY`/`CONTACT_FROM_EMAIL` unset it returns **503 `misconfigured`** and the client shows a prefilled mailto fallback. Set the three env vars against a Resend-verified subdomain, then confirm one real inquiry lands at `hello@`.
-3. **No rate limiting.** Five rapid POSTs all returned 200. Now that the URL is public this is an inbox-flooding and Resend-quota vector. Needs per-IP limiting (Vercel WAF / Upstash / Turnstile).
+3. ~~No rate limiting.~~ **Implemented and verified in §10** — 5 per 10 min, `429` with `Retry-After`, plus origin allowlist, content-type check and a 20 KB cap. The limiter is **per-instance** until `KV_REST_API_URL`/`KV_REST_API_TOKEN` are configured; cross-instance limiting needs that shared store (free tier, 2 env vars, no package).
 
 **Non-blocking, for the January revision**
 
 4. `og:url` absent; no CSP; no `Permissions-Policy`; HSTS lacks `includeSubDomains`/`preload`.
 5. `/privacy` is `noindex`-free but was outside the sitemap until today; 404 emits two `robots` meta tags; `access-control-allow-origin: *` on HTML.
 6. **One photograph, one project, sitewide.** Every page except `/` and `/work` has zero images. This is the single biggest credibility gap.
-7. `hello@` vs `Zack@` — the site publishes `hello@`; AGENTS.md designates `Zack@` as client-facing. Both resolve; pick one and forward the other.
+7. ~~`hello@` vs `Zack@`~~ — **decided 24 Dec:** `hello@impactaudiomedia.com` is the public inquiry address; `zack@impactaudiomedia.com` is direct Managing Partner correspondence; automated mail sends as `website@notify.impactaudiomedia.com`. Still to confirm: whether `hello@` is a user, alias or group, and that one person is accountable for reading it daily.
 8. Mobile tap targets: several footer and menu items are 18–24 px tall, under the WCAG 2.2 24×24 minimum.
 9. The Squarespace "Coming Soon" site is still published at `198.185.159.144`. Inert now, but a DNS revert would put it in front of clients — unpublish it.
 10. **Stale local DNS** will make your own browser show the old Squarespace page. Flush before judging the launch.
@@ -162,7 +163,11 @@ Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing
 
 ---
 
-## 8 · January 2027 backlog (target review: 24 January 2027)
+## 8 · V1.2 backlog (review: 24 January 2027)
+
+**Scope guard (24 Dec):** website development is paused. The items below are *not* scheduled for the 27 Dec – 5 Jan window — that window belongs to the Marketing & Business Integration workstream (`03 - Operations/Marketing & Business Integration — 2026-12-27 to 2027-01-05.md`), which is measurement and inbox ownership, not website features. Nothing below starts before 24 January without a new decision.
+
+**Moved out of this backlog and into that workstream:** analytics/conversion tracking (was P1 #7), inquiry routing to the Sales Pipeline (P1 #6), and all SEO-discoverability work (P2 #11).
 
 **P0 — credibility (highest return)**
 1. Photograph two or three real engagements; replace the single reused image.
@@ -191,8 +196,9 @@ Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing
 |---|---|
 | Repo | `github.com/zodzod11/IAM-Website` |
 | Branch | `main` |
-| HEAD | `0b1d31f` |
-| Preview alias | `iam-website-ten.vercel.app` (also serves the site — canonicals now consolidate it) |
+| HEAD | `05bf39f` (docs) / `4b57889` (form remediation) |
+| Production | `https://www.impactaudiomedia.com` (`main` deploys production) |
+| Preview alias | `iam-website-ten.vercel.app` (still resolves; canonicals consolidate it) |
 | Rollback | `git revert` of the commits above; each is isolated |
 
 **Push note:** the HTTPS credential in Keychain is read-only (403). Pushes go over SSH. Fix with `git remote set-url origin git@github.com:zodzod11/IAM-Website.git`.
@@ -253,3 +259,111 @@ Commits: `4b57889` (route + client), plus docs.
 5. **Confirm delivery**: after (1)+(2), submit one inquiry and check `hello@` — subject `[inq_…] New inquiry: …`.
 
 **Until (1) and (2) are done the form is visibly unavailable and every submission is refused.** That is the intended, honest state: the alternative was silently discarding leads. The mailto fallback keeps conversions possible in the interim.
+
+
+---
+
+## 11 · Status reconciliation (24 December 2026)
+
+Several findings in this report were written before remediation and are now out of date. Where they conflict with §10, **§10 wins**. Every claim below is in exactly one bucket.
+
+### Implemented and verified in production
+
+| Claim | Evidence |
+|---|---|
+| Contact route reports truthful status | Valid submission → `503 misconfigured`; 7 rapid posts → `5 × 503` then `2 × 429`, `Retry-After: 599`; malformed → `400`; 25 KB → `413`; `text/plain` → `415`; `evil.example` origin → `403` |
+| Abuse protection | Shared-store-capable limiter (per-instance fallback), honeypot, origin allowlist, 20 KB cap, control-character stripping |
+| No false success path | Success is only returned when Resend returns 2xx; every other branch returns a non-2xx code and a mailto instruction |
+| Credentials not exposed to the browser | 7 client chunks scanned: zero references to `resend`, `re_`, `RESEND_API_KEY`, `KV_REST_API`, `CONTACT_FROM_EMAIL` |
+| Site, TLS, redirects, routes | 13/13 routes 200; apex 308 preserving path and query; Let's Encrypt valid to 25 Mar 2027; 0 console errors at 1440×900 and 390×844 |
+| Canonicals, sitemap, robots | Self-referencing canonicals on all 9 pages; 9-URL sitemap on `www`; robots on `www` |
+| PII removed from logs | Redacted JSON line only: `ref`, `projectType`, `emailDomain`, `detailsChars`, outcome |
+
+### Implemented, not yet verifiable
+
+| Claim | Why it is not verified |
+|---|---|
+| Email delivery to `hello@` | No message has reached an IAM business inbox. **This report does not claim delivery.** It stays open until one identified inquiry is seen in `hello@`. |
+| `reply_to` reaching the customer | Coded and sent, but only observable on a delivered message |
+| Cross-instance rate limiting | The shared-store path exists; without `KV_REST_API_*` configured the limiter is per-instance |
+
+### Pending account configuration (Zack)
+
+1. Verify `notify.impactaudiomedia.com` in Resend, then set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`.
+2. Send one identified inquiry and confirm it in `hello@`.
+3. Publish DMARC at `p=none` (`rua` to a dedicated address, `adkim=r; aspf=r`) and create that mailbox.
+4. Optional and free: Upstash Redis for cross-instance limiting.
+5. Confirm whether `hello@` is a user, alias or group.
+6. Name the person accountable for reading `hello@` daily.
+
+### Deferred
+
+- **27 Dec – 5 Jan:** Marketing & Business Integration (GA4, Search Console, Business Profile, Vercel analytics evaluation, conversion tracking, Workspace distribution, shared routing, future pipeline integration). See the workstream document.
+- **24 Jan 2027 (V1.2):** photography, case studies, testimonials, `/ministry-care` page, `og:url`, CSP, tap targets, local SEO, duplicate 404 metas.
+- **Blocked on verification:** the Generations case study stays unpublished-in-substance until the project details and media permissions are confirmed.
+- **Explicitly not scheduled:** any redesign, paid subscription, CRM, booking system or new feature without Managing Partner approval.
+
+### Corrections to earlier sections
+
+- §5.3 "no rate limiting" → **superseded** by §10.
+- §5.7 "hello@ vs Zack@ undecided" → **decided** (§11 pending list, item 5 remains).
+- §7 items 3 (`hello@`/`Zack@`), 5 (`/work`), 6 (Squarespace placeholder) → 3 decided, 5 deferred to V1.2, 6 still open.
+- §8 previously mixed website and measurement work → now split (§8 note).
+
+---
+
+## 12 · Scope decision and roadmap
+
+**Decision (24 December 2026):** limit the initial launch to essential commercial readiness and pause noncritical website development.
+
+**Essential readiness — complete.** The site is deployed, accurate, honest about failure, and protected against basic abuse. What remains is not code.
+
+**Paused:** all website feature work, content expansion, photography and design.
+
+| Window | Workstream | Definition of done |
+|---|---|---|
+| **27 Dec – 5 Jan** | Marketing & Business Integration | One real inquiry delivered end-to-end and visible in measurement; DMARC at `p=none`; inbox ownership named and exercised |
+| **24 Jan 2027** | V1.2 website review | Credibility work: real photography, three case studies, two testimonials, `/ministry-care`; technical polish from §8 |
+
+The two slate **separately**. Nothing in the January list starts before 24 January; nothing in the December window changes the website's design or copy.
+
+**Register and Founder OS updates for this decision** are queued as paste-ready rows rather than written into the workbooks — reason in §13.
+
+---
+
+## 13 · Register and Founder OS updates (paste-ready)
+
+Both workbooks were inspected and left **byte-identical**. Two blockers made automated editing unsafe:
+
+- **Readiness Register, tab 05:** the queue table ends at row 13 and a merged "Publication Procedure" legend begins at row 16. `insert_rows` moves the content but **not** the merged ranges, which would corrupt the legend; writing into row 16 would land inside a merged block. The register's own rule is that tab 02 changes only through the queue, so queueing is the correct path — but it has to be pasted.
+- **Founder OS:** an openpyxl round-trip rewrites both charts and drops **8 of 10 conditional-format rules** on `Decisions`, plus threaded-comment author data (`xl/persons/person.xml`). Editing it would damage the workbook the decision is supposed to protect.
+
+Backups: `03 - Operations/_backups/2026-12-24/`.
+
+### Tab 05 — append three rows at row 14
+
+| Update ID | System ID | Date | Existing value | Proposed value | Disposition |
+|---|---|---|---|---|---|
+| `UPD-20261224-001` | IAM-SYS-060 | 2026-12-24 | Operational `Not Implemented`; maturity 2; blocker `Awaiting Evidence` | Operational `Implemented — Tested`; maturity 3; blocker `At Risk`. Live on www.impactaudiomedia.com (apex 308), 13/13 routes 200, TLS valid, canonicals on 9 pages, sitemap 9 URLs, 0 console errors. Inquiry path implemented, delivery unverified | Pending |
+| `UPD-20261224-002` | IAM-SYS-063 | 2026-12-24 | `Not Implemented`; approval `Not Approved`; maturity 1; returned success regardless of delivery | `Partially Implemented`; approval `Approved — Working`; maturity 2. Truthful status codes, `reply_to`, redacted logs, correlation id, limiter, mailto fallback. **Delivery not verified** — no message has reached a business inbox | Pending |
+| `UPD-20261224-003` | IAM-SYS-064 | 2026-12-24 | No DMARC; public address undecided | Addresses fixed: `hello@` public inquiries, `zack@` direct MP, `website@notify.impactaudiomedia.com` automated. Open: DMARC absent; `notify` unverified; `hello@` user/alias/group unconfirmed. Blocker stays `At Risk` | Pending |
+
+Approval required: **Yes — Managing Partner.** Reasons: record accuracy; no commercial or client-facing terms change.
+
+### Founder OS — `Actions`
+
+| Action | Owner | Due | Detail |
+|---|---|---|---|
+| Verify Resend subdomain and set the three Vercel env vars | Zack | 2027-01-02 | Then send one identified inquiry and confirm it in `hello@` |
+| Publish DMARC at `p=none` | Zack | 2027-01-05 | `rua` to a dedicated address; create that mailbox first |
+| Run the Marketing & Business Integration workstream | Zack | 2027-01-05 | Per the workstream document; measurement + inbox ownership only |
+| Name the daily reader of `hello@` and the Saturday cover | Zack | 2026-12-31 | Required before any promotion |
+
+### Founder OS — `Decisions`
+
+> **D-2026-0xx · 24 Dec 2026 · Website launch scope**
+> Essential commercial readiness complete; noncritical website development paused. Marketing & Business Integration runs 27 Dec – 5 Jan. V1.2 website review remains 24 January 2027. Public inquiry address is `hello@`; `zack@` is direct MP correspondence; automated mail sends as `website@notify.impactaudiomedia.com`. Inquiry delivery is **not** verified until a message reaches an IAM business inbox. Owner: Zack. Review: 5 Jan 2027.
+
+### Founder OS — `Scorecard`
+
+`New Leads` should read **0 verified** until the first real inquiry is seen. Do not enter audit test submissions.
