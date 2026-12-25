@@ -62,6 +62,36 @@ function Field({ label, required, error, children }: FieldProps) {
   );
 }
 
+const DETAILS_MAILTO_MAX = 1200;
+
+/** Prefilled fallback so a failed submission never loses the inquiry. */
+function buildMailto(d: FormData, reference: string): string {
+  const label = PROJECT_TYPES.find((o) => o.value === d.projectType)?.label ?? "";
+  const details =
+    d.details.length > DETAILS_MAILTO_MAX
+      ? `${d.details.slice(0, DETAILS_MAILTO_MAX)}\n\n[Message truncated — please paste the remainder here.]`
+      : d.details;
+
+  const subject = `Inquiry: ${label || "Project"}${d.name ? ` — ${d.name}` : ""}`;
+  const body = [
+    `Name: ${d.name}`,
+    `Organization: ${d.organization}`,
+    `Email: ${d.email}`,
+    `Phone: ${d.phone}`,
+    `Project type: ${label}`,
+    `Event date: ${d.eventDate}`,
+    `Attendance: ${d.attendees}`,
+    "",
+    details,
+    "",
+    reference ? `Reference: ${reference}` : "",
+  ]
+    .filter((line) => line !== "")
+    .join("\r\n");
+
+  return `mailto:hello@impactaudiomedia.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 const INPUT_CLASS =
   "w-full px-4 py-3 rounded bg-base border border-border-dark text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all";
 
@@ -73,6 +103,7 @@ export function ContactForm() {
   const [data, setData] = useState<FormData>(INITIAL_DATA);
   const [state, setState] = useState<FormState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [errorRef, setErrorRef] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormData, string>>>({});
 
   function updateField(field: keyof FormData, value: string) {
@@ -101,7 +132,10 @@ export function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (state === "submitting") return; // guard against double submit
+
     setErrorMessage("");
+    setErrorRef("");
 
     if (!validate()) return;
 
@@ -114,11 +148,21 @@ export function ContactForm() {
         body: JSON.stringify(data),
       });
 
-      const json = await res.json();
+      // A platform error can return HTML; never let that throw us into a silent state.
+      const json = (await res.json().catch(() => null)) as
+        | { ok?: boolean; code?: string; error?: string; ref?: string; fields?: Partial<Record<keyof FormData, string>> }
+        | null;
 
-      if (!res.ok) {
+      if (!json?.ok) {
         setState("error");
-        setErrorMessage(json.error || "Something went wrong. Please try again.");
+        setErrorRef(json?.ref ?? "");
+        if (json?.fields) setFieldErrors(json.fields);
+        setErrorMessage(
+          json?.error ??
+            (res.status === 429
+              ? "Too many submissions. Please wait a moment and try again."
+              : "We could not send your inquiry. Please use the email button below."),
+        );
         return;
       }
 
@@ -126,7 +170,9 @@ export function ContactForm() {
       setData(INITIAL_DATA);
     } catch {
       setState("error");
-      setErrorMessage("Could not reach the server. Please email us directly at hello@impactaudiomedia.com.");
+      setErrorMessage(
+        "Could not reach the server. Use the email button below — your message is preserved.",
+      );
     }
   }
 
@@ -136,8 +182,8 @@ export function ContactForm() {
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent"><Icon name="check" className="h-7 w-7" /></div>
         <h2 className="text-2xl font-bold text-white">Thanks for reaching out!</h2>
         <p className="mt-4 text-lg text-zinc-400">
-          We&rsquo;ve received your inquiry and typically respond within
-          24&ndash;48 hours.
+          Your inquiry has been sent to our team. We usually reply within two
+          business days.
         </p>
         <p className="mt-4 text-zinc-500">
           In the meantime, feel free to email us directly at{" "}
@@ -267,10 +313,24 @@ export function ContactForm() {
         />
       </Field>
 
-      {/* Error banner */}
+      {/* Error banner — always offers a way to send the same inquiry by email */}
       {state === "error" && (
-        <div className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-3 text-sm text-accent">
-          {errorMessage}
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-4 text-sm text-accent"
+        >
+          <p>{errorMessage}</p>
+          <a
+            href={buildMailto(data, errorRef)}
+            className="mt-3 inline-flex items-center rounded bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover transition-all"
+          >
+            Email this inquiry instead
+          </a>
+          <p className="mt-2 text-xs text-accent/80">
+            Opens your mail app with this message filled in.
+            {errorRef ? ` Reference: ${errorRef}.` : ""}
+          </p>
         </div>
       )}
 
