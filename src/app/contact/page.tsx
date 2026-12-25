@@ -78,24 +78,11 @@ export default function Contact() {
                     <span className="block text-xs text-zinc-500 uppercase tracking-wider">
                       Response Time
                     </span>
-                    <span>Within 24&ndash;48 hours</span>
+                    <span>Usually within two business days</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="surface-card rounded-lg p-6">
-                <h3 className="text-lg font-semibold text-white mb-3">
-                  What Our Clients Say
-                </h3>
-                <p className="text-sm text-zinc-400 italic leading-relaxed">
-                  &ldquo;IAM handled the full production for our event &mdash; audio,
-                  photo, lighting. Everything ran smoothly and they made
-                  the whole process easy.&rdquo;
-                </p>
-                <p className="mt-3 text-xs text-zinc-500">
-                  &mdash; Generations Birthday Event, Avon MA
-                </p>
-              </div>
 
               <div className="surface-card rounded-lg p-6 text-center">
                 <p className="text-sm text-zinc-400">

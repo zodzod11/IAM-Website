@@ -26,14 +26,18 @@ export default function Home() {
       >
         <div className="absolute inset-0 bg-base/30 pointer-events-none" />
         <div className="max-w-4xl text-center relative z-10">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-accent md:text-sm">
+            Exceptional experiences. Reliable technology. Confident teams.
+          </p>
           <h1 className="text-5xl font-bold tracking-tight text-white md:text-6xl lg:text-7xl">
             Audio. Video. Media.
             <br />
             <span className="text-accent">Done With Impact.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-zinc-400 md:text-xl leading-relaxed">
-            Event production, AV systems, and technical training for
-            churches, nonprofits, and organizations across New England.
+            Live event production, AV systems integration, and ministry
+            technology support for churches, nonprofits, and organizations
+            across New England.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center">
             <a

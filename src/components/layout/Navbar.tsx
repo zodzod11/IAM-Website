@@ -17,8 +17,8 @@ const NAV_LINKS: readonly NavLink[] = [
 
 const DROPDOWN_ITEMS = [
   { label: "Event Production", href: "/services/events" },
-  { label: "AV Systems", href: "/services/systems" },
-  { label: "Church AV Training", href: "/services/church-av" },
+  { label: "AV Systems Integration", href: "/services/systems" },
+  { label: "Church AV & Ministry Support", href: "/services/church-av" },
 ] as const;
 
 /**
@@ -55,13 +55,25 @@ export function Navbar() {
                 <>
                   <button
                     type="button"
-                    className="text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    aria-haspopup="true"
+                    className="flex items-center text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
                   >
                     {link.label}
-                    <span className="ml-1 text-xs opacity-60">&dtrif;</span>
+                    <svg
+                      viewBox="0 0 12 12"
+                      aria-hidden="true"
+                      className="ml-1.5 h-2.5 w-2.5 shrink-0 opacity-60 transition-transform duration-150 group-hover:rotate-180"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M2.5 4.5 6 8l3.5-3.5" />
+                    </svg>
                   </button>
                   {/* Dropdown */}
-                  <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
+                  <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150">
                     <div className="bg-surface rounded border border-border-dark p-3 w-56 shadow-lg">
                       <a
                         href={link.href}
@@ -98,7 +110,7 @@ export function Navbar() {
           href="/contact"
           className="hidden md:inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium rounded bg-accent text-white hover:bg-accent-hover transition-all duration-200"
         >
-          Request a Quote
+          Start a Project
         </a>
 
         {/* ── Hamburger (mobile) ───────────────────── */}
@@ -132,7 +144,7 @@ export function Navbar() {
               className="text-2xl leading-none text-zinc-400 hover:text-white transition-colors"
               aria-label="Close menu"
             >
-              &times;
+              ×
             </button>
           </div>
 
@@ -150,7 +162,7 @@ export function Navbar() {
                         onClick={close}
                         className="block py-2 text-sm font-semibold text-zinc-400 hover:text-zinc-200 transition-colors"
                       >
-                        All Services &rarr;
+                        All Services →
                       </a>
                       {DROPDOWN_ITEMS.map((item) => (
                         <a

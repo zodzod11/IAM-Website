@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AV Systems",
-  description: "Professional AV consultation, system design, installation, and optimization for organizations that need reliable technical systems.",
+  title: "AV Systems Integration",
+  description: "AV assessments, system design, integration, livestreaming and commissioning for organizations that need reliable technical systems across New England.",
 };
 
+import { Icon } from "@/components/ui/Icon";
 import { ServiceHero } from "@/components/sections/ServiceHero";
 import { ServiceProcess } from "@/components/sections/ServiceProcess";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,22 +13,22 @@ import { Button } from "@/components/ui/Button";
 
 const FEATURES = [
   {
-    icon: "🔍",
+    icon: "search",
     title: "Consultation & Assessment",
     desc: "Existing system evaluations, needs analysis, equipment recommendations, and a clear improvement plan tailored to your organization's goals and budget.",
   },
   {
-    icon: "📐",
+    icon: "design",
     title: "System Design",
     desc: "Complete audio, video, livestream, camera, display, and control system design with detailed specifications, signal flow, and integration planning.",
   },
   {
-    icon: "🔧",
+    icon: "install",
     title: "Professional Installation",
     desc: "Speakers, mixers, wireless systems, cameras, displays, projectors, cabling, racks, and streaming infrastructure — installed clean and reliable.",
   },
   {
-    icon: "🎛️",
+    icon: "tune",
     title: "Configuration & Training",
     desc: "System tuning, DSP configuration, gain structure, mixer programming, documentation, and hands-on training so your team can operate with confidence.",
   },
@@ -67,8 +68,8 @@ export default function AVSystems() {
   return (
     <>
       <ServiceHero
-        title="AV Systems"
-        tagline="Professional AV consultation, design, installation, and optimization for organizations that need reliable, well-engineered technical systems."
+        title="AV Systems Integration"
+        tagline="Assessment, design, integration and commissioning for organizations that need reliable, well-engineered technical systems — built on the equipment you already own wherever it can serve you."
         ctaLabel="Request a Site Assessment"
       />
 
@@ -87,10 +88,48 @@ export default function AVSystems() {
                 className="surface-card rounded-lg p-6 md:p-8 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="text-3xl">{f.icon}</span>
+                  <Icon name={f.icon} className="h-6 w-6 text-accent" />
                   <h3 className="text-xl font-semibold text-zinc-900">{f.title}</h3>
                 </div>
                 <p className="text-base text-zinc-600 leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Our approach ─────────────────────────── */}
+      <section className="bg-base">
+        <div className="mx-auto max-w-7xl px-4 md:px-8 pb-16 md:pb-24">
+          <div className="grid gap-6 md:grid-cols-3 md:gap-8">
+            {[
+              {
+                icon: "layers",
+                title: "Existing equipment first",
+                desc: "We audit and optimize the system you already own before recommending anything new. Replacement is a conclusion, not a starting point.",
+              },
+              {
+                icon: "cycle",
+                title: "Phased improvements",
+                desc: "Larger work is sequenced. Safety and reliability come first, then capability — matched to your priorities and budget each year.",
+              },
+              {
+                icon: "document",
+                title: "Documented and trainable",
+                desc: "Labeled cabling, signal-flow records and operator training, so the system is serviceable by someone other than the person who installed it.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-lg border border-border-dark p-6 md:p-8"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <Icon name={item.icon} className="h-6 w-6 text-accent" />
+                  <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                </div>
+                <p className="text-base text-zinc-400 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>

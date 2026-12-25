@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/Icon";
 import { useState } from "react";
 
 type FormState = "idle" | "submitting" | "success" | "error";
@@ -32,7 +33,7 @@ const PROJECT_TYPES = [
   { value: "", label: "Select a project type…" },
   { value: "event", label: "Event Production" },
   { value: "system", label: "AV System" },
-  { value: "training", label: "Church AV Training" },
+  { value: "training", label: "Church AV & Ministry Support" },
   { value: "staffing", label: "Managed AV Support" },
   { value: "photo", label: "Photography / Video" },
   { value: "consultation", label: "Consultation" },
@@ -132,7 +133,7 @@ export function ContactForm() {
   if (state === "success") {
     return (
       <div className="surface-card rounded-lg p-8 text-center">
-        <div className="text-5xl mb-4">✅</div>
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent"><Icon name="check" className="h-7 w-7" /></div>
         <h2 className="text-2xl font-bold text-white">Thanks for reaching out!</h2>
         <p className="mt-4 text-lg text-zinc-400">
           We&rsquo;ve received your inquiry and typically respond within

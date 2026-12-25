@@ -1,26 +1,27 @@
+import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const DIFFERENTIATORS = [
   {
-    icon: "🔧",
+    icon: "layers",
     title: "We Understand the Whole System",
     description:
       "Technology, workflow, and people — not just equipment. IAM looks at the complete picture so nothing gets missed.",
   },
   {
-    icon: "🎯",
+    icon: "target",
     title: "Built Around Your Needs",
     description:
       "No cookie-cutter packages. Every event and every system is planned for your specific situation, budget, and goals.",
   },
   {
-    icon: "✅",
+    icon: "check",
     title: "Reliable Execution",
     description:
       "Preparation, planning, and clear communication before the event means calm, professional execution when it matters.",
   },
   {
-    icon: "📚",
+    icon: "book",
     title: "Training That Sticks",
     description:
       "We don't just install and leave. IAM trains your team, documents your system, and helps you build long-term capability.",
@@ -47,7 +48,7 @@ export function WhyIAM() {
               className="surface-card rounded-lg p-6 md:p-8 transition-all duration-200 hover:-translate-y-0.5"
             >
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-2xl">{item.icon}</span>
+                <Icon name={item.icon} className="h-6 w-6 text-accent" />
                 <h3 className="text-xl font-semibold text-zinc-900">
                   {item.title}
                 </h3>

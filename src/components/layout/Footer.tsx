@@ -8,9 +8,8 @@ export function Footer() {
             <span className="text-xl font-bold tracking-tight text-white">
               Impact - Audio & Media
             </span>
-            <p className="mt-4 text-sm text-zinc-500 leading-relaxed">
-              Event production, AV systems, and technical training for
-              churches, nonprofits, and organizations across New England.
+            <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
+              Event production, AV systems integration, and ministry technology support for organizations across New England.
             </p>
           </div>
 
@@ -21,18 +20,18 @@ export function Footer() {
             </h4>
             <ul className="mt-4 flex flex-col gap-2">
               <li>
-                <a href="/services/events" className="text-sm text-zinc-500 hover:text-white transition-colors">
+                <a href="/services/events" className="text-sm text-zinc-400 hover:text-white transition-colors">
                   Event Production
                 </a>
               </li>
               <li>
-                <a href="/services/systems" className="text-sm text-zinc-500 hover:text-white transition-colors">
-                  AV Systems
+                <a href="/services/systems" className="text-sm text-zinc-400 hover:text-white transition-colors">
+                  AV Systems Integration
                 </a>
               </li>
               <li>
-                <a href="/services/church-av" className="text-sm text-zinc-500 hover:text-white transition-colors">
-                  Church AV Training
+                <a href="/services/church-av" className="text-sm text-zinc-400 hover:text-white transition-colors">
+                  Church AV &amp; Ministry Support
                 </a>
               </li>
             </ul>
@@ -43,10 +42,10 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider">
               Contact
             </h4>
-            <ul className="mt-4 flex flex-col gap-2 text-sm text-zinc-500">
+            <ul className="mt-4 flex flex-col gap-2 text-sm text-zinc-400">
               <li>
                 <a href="/contact" className="hover:text-white transition-colors">
-                  Request a Quote
+                  Start a Project
                 </a>
               </li>
               <li>
@@ -59,7 +58,7 @@ export function Footer() {
               </li>
               <li>Greater Boston & New England</li>
               <li className="mt-4 pt-4 border-t border-border-dark/30">
-                <a href="/privacy" className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">
+                <a href="/privacy" className="text-xs text-zinc-400 hover:text-white transition-colors">
                   Privacy Policy
                 </a>
               </li>
@@ -68,7 +67,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-4 border-t border-border-dark/50">
-          <p className="text-xs text-zinc-600">
+          <p className="text-xs text-zinc-400">
             &copy; 2026 Impact - Audio &amp; Media. All rights reserved.
           </p>
         </div>

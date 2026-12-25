@@ -5,19 +5,19 @@ import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Our Work",
-  description: "Portfolio of event production, AV system, and church training projects from Impact - Audio & Media across New England.",
+  description: "Selected event production work from Impact - Audio & Media, serving organizations across New England.",
 };
 
 const PROJECTS = [
   {
-    title: "Birthday Celebration — Avon, MA",
-    client: "Private Event",
+    title: "Private Celebration — Avon, MA",
+    client: "Private event, 100 guests",
     date: "September 2026",
     services: ["Audio", "Photography", "360 Booth", "Lighting"],
     description:
-      "Full-event production for a 100-guest celebration. IAM provided PA setup, wireless microphones, music playback, backdrop photography, 360 photo booth operation, and room uplighting.",
+      "Evening celebration for 100 guests. IAM delivered a two-speaker PA with wireless microphones and music playback, backdrop photography, 360 photo booth operation, and room uplighting — set up and struck the same evening.",
     image: "/images/events/generations-event.jpg",
-    alt: "IAM event production setup with lighting and backdrop",
+    alt: "Event lighting and audio setup at an evening celebration in Avon, Massachusetts",
   },
 ] as const;
 
@@ -39,8 +39,8 @@ export default function Work() {
             Our Work
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-zinc-400 md:text-xl leading-relaxed">
-            Real projects showing how IAM brings together audio, video, lighting,
-            and media production for organizations across New England.
+            A first look at the work. We are documenting each project as it
+            closes, so this page grows with the company rather than ahead of it.
           </p>
         </div>
       </section>

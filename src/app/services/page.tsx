@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description: "Event production, AV systems, and church AV training for organizations across New England. Professional audio, video, lighting, and media solutions.",
 };
 
+import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
@@ -27,9 +28,9 @@ export default function ServicesOverview() {
             Our Services
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-zinc-400 md:text-xl leading-relaxed">
-            Event production, AV systems, and technical training — IAM delivers
-            professional audio, video, lighting, and media solutions for
-            organizations across New England.
+            Event production, AV systems integration, and church ministry
+            support — professional audio, video and media for organizations
+            across New England.
           </p>
         </div>
       </section>
@@ -50,7 +51,7 @@ export default function ServicesOverview() {
               className="surface-card rounded-lg p-8 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="text-4xl">🎤</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded bg-accent/10 text-accent"><Icon name="audio" className="h-6 w-6" /></span>
                 <div>
                   <h2 className="text-2xl font-bold text-zinc-900">Event Production</h2>
                   <p className="text-sm text-zinc-500">Live events</p>
@@ -82,16 +83,17 @@ export default function ServicesOverview() {
               className="surface-card rounded-lg p-8 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="text-4xl">🔧</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded bg-accent/10 text-accent"><Icon name="install" className="h-6 w-6" /></span>
                 <div>
-                  <h2 className="text-2xl font-bold text-zinc-900">AV Systems</h2>
+                  <h2 className="text-2xl font-bold text-zinc-900">AV Systems Integration</h2>
                   <p className="text-sm text-zinc-500">Design &amp; installation</p>
                 </div>
               </div>
               <p className="text-base text-zinc-600 leading-relaxed">
-                Professional AV consultation, system design, installation,
-                and optimization. IAM helps organizations build reliable
-                technical systems that serve their mission.
+                Assessment, design, integration and commissioning. IAM
+                improves the systems organizations already own before
+                recommending replacements, and phases larger work to fit
+                real budgets.
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {["Consultation", "Design", "Installation", "Training"].map((tag) => (
@@ -114,16 +116,16 @@ export default function ServicesOverview() {
               className="surface-card rounded-lg p-8 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="text-4xl">⛪</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded bg-accent/10 text-accent"><Icon name="users" className="h-6 w-6" /></span>
                 <div>
-                  <h2 className="text-2xl font-bold text-zinc-900">Church AV Training</h2>
+                  <h2 className="text-2xl font-bold text-zinc-900">Church AV &amp; Ministry Support</h2>
                   <p className="text-sm text-zinc-500">Ministry support</p>
                 </div>
               </div>
               <p className="text-base text-zinc-600 leading-relaxed">
-                Training, staffing, and systems that help churches build
-                confident, self-sustaining AV ministries. IAM solves the
-                people + process + technology challenge.
+                Training, hands-on support and long-term care for ministry
+                teams. IAM builds reliable worship technology, develops
+                volunteers and plans improvements over time.
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {["Training", "Support", "Assessment", "Development"].map((tag) => (

@@ -11,7 +11,7 @@ export function ServiceCards() {
       <div className="mx-auto max-w-7xl px-4 md:px-8 py-16 md:py-24">
         <SectionHeading
           title="What We Do"
-          subtitle="Three service divisions built around how organizations need help with audio, video, and media."
+          subtitle="Three divisions: live events, installed systems, and the ministry teams who run them."
           alignment="center"
         />
 
@@ -25,15 +25,15 @@ export function ServiceCards() {
 
           {/* ── Card 2: Systems ────────────────────── */}
           <Card
-            title="AV Systems"
-            description="Professional AV consultation, system design, installation, and optimization. IAM helps organizations build reliable technical systems that serve their mission."
+            title="AV Systems Integration"
+            description="Assessment, design, integration and commissioning for organizations that need reliable technical systems — built on what already works, phased to fit real budgets."
             href="/services/systems"
           />
 
           {/* ── Card 3: Church AV ──────────────────── */}
           <Card
-            title="Church AV Training & Support"
-            description="Training, staffing, and systems that help churches build confident, self-sustaining AV ministries. IAM solves the people + process + technology challenge."
+            title="Church AV & Ministry Support"
+            description="Training, hands-on support and long-term care that help churches build confident, self-sustaining AV ministries — and teams that no longer depend on one person."
             href="/services/church-av"
           />
         </div>

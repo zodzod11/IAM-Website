@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Church AV Training",
-  description: "AV training, staffing, and support for churches. IAM helps churches build confident, self-sustaining AV ministries with training and development.",
+  title: "Church AV & Ministry Support",
+  description: "AV training, support and long-term care for churches. IAM helps ministry teams build reliable worship technology, develop volunteers and plan improvements over time.",
 };
 
+import { Icon } from "@/components/ui/Icon";
 import { ServiceHero } from "@/components/sections/ServiceHero";
 import { ServiceProcess } from "@/components/sections/ServiceProcess";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,22 +13,22 @@ import { Button } from "@/components/ui/Button";
 
 const FEATURES = [
   {
-    icon: "🎓",
+    icon: "train",
     title: "AV Training",
     desc: "Hands-on training for your existing team. Audio fundamentals, mixer operation, livestream, camera work, lighting, troubleshooting — taught at your church with your equipment.",
   },
   {
-    icon: "👤",
+    icon: "users",
     title: "Managed AV Support",
     desc: "Technical personnel to operate or support your services. Audio engineers, livestream operators, camera operators, and technical directors when you need them.",
   },
   {
-    icon: "🔄",
+    icon: "cycle",
     title: "Hybrid Development",
     desc: "IAM's strongest differentiator: we operate alongside your team while simultaneously training volunteers, developing leaders, and building long-term sustainability.",
   },
   {
-    icon: "📋",
+    icon: "document",
     title: "System Assessment",
     desc: "Evaluate your current AV system, identify gaps, recommend improvements, and create a roadmap that fits your budget and ministry goals.",
   },
@@ -67,7 +68,7 @@ export default function ChurchAV() {
   return (
     <>
       <ServiceHero
-        title="Church AV Training & Support"
+        title="Church AV & Ministry Support"
         tagline="Build an AV ministry that does not depend on one person. IAM helps churches develop confident teams, reliable systems, and sustainable processes."
         ctaLabel="Schedule a Consultation"
       />
@@ -87,7 +88,7 @@ export default function ChurchAV() {
                 className="surface-card rounded-lg p-6 md:p-8 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="text-3xl">{f.icon}</span>
+                  <Icon name={f.icon} className="h-6 w-6 text-accent" />
                   <h3 className="text-xl font-semibold text-zinc-900">{f.title}</h3>
                 </div>
                 <p className="text-base text-zinc-600 leading-relaxed">{f.desc}</p>
@@ -114,6 +115,76 @@ export default function ChurchAV() {
                 {a}
               </span>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Ministry Care ───────────────────────── */}
+      <section className="bg-base">
+        <div className="mx-auto max-w-7xl px-4 md:px-8 py-16 md:py-24">
+          <SectionHeading
+            title="Ministry Care"
+            subtitle="A long-term technology partnership for your ministry — not a one-off installation."
+            alignment="center"
+          />
+          <p className="mx-auto mt-6 max-w-3xl text-center text-lg text-zinc-400 leading-relaxed">
+            Most churches do not struggle because the equipment is wrong. They
+            struggle because the knowledge lives with one volunteer, the
+            documentation is out of date, and nobody has time to plan the next
+            improvement. Ministry Care is IAM&rsquo;s ongoing support offering:
+            we stay alongside your team instead of fixing a system and leaving.
+          </p>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
+            {[
+              {
+                icon: "users",
+                title: "Supported worship services",
+                desc: "An IAM representative works alongside your volunteers through a live service — checks before, support during, and a short debrief afterward.",
+              },
+              {
+                icon: "train",
+                title: "Volunteer development",
+                desc: "Scheduled workshops and hands-on coaching that build capability inside your team, so the ministry does not depend on any single operator.",
+              },
+              {
+                icon: "document",
+                title: "System health and documentation",
+                desc: "Configuration backups, labeling and documentation kept current, with periodic reviews of how the system is actually performing.",
+              },
+              {
+                icon: "chart",
+                title: "Improvement planning",
+                desc: "A rolling view of what to fix, replace or add — sequenced against your ministry priorities and budget rather than sold all at once.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="surface-card rounded-lg p-6 md:p-8"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <Icon name={item.icon} className="h-6 w-6 text-accent" />
+                  <h3 className="text-lg font-semibold text-zinc-900">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="text-base text-zinc-600 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-zinc-500 leading-relaxed">
+            Ministry Care is being introduced with a small number of churches.
+            Scope, scheduling and pricing are agreed in writing with each church;
+            nothing on this page is a quotation.
+          </p>
+
+          <div className="mt-8 text-center">
+            <Button href="/contact" variant="secondary" size="lg">
+              Ask about Ministry Care
+            </Button>
           </div>
         </div>
       </section>

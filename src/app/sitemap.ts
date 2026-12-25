@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://iam-website.vercel.app";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://iam-website-ten.vercel.app";
 
 const PAGES = [
   { url: "", priority: 1.0, changeFrequency: "weekly" as const },

@@ -5,36 +5,37 @@ export const metadata: Metadata = {
   description: "Impact - Audio & Media helps organizations communicate and create experiences through better audio, video, and media. Serving New England.",
 };
 
+import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
 const VALUES = [
   {
-    icon: "🎯",
+    icon: "target",
     title: "Preparation Before Performance",
     desc: "We plan, test, and rehearse so that when it matters, everything works. Preparation is the foundation of every IAM engagement.",
   },
   {
-    icon: "🤝",
+    icon: "shield",
     title: "Reliability Over Hype",
     desc: "We show up when we say we will, with the right gear and the right team. Consistency builds trust.",
   },
   {
-    icon: "📏",
+    icon: "design",
     title: "Right-Sized Solutions",
     desc: "Every client gets the production that fits their event and budget — not more than they need, not less than they deserve.",
   },
   {
-    icon: "📈",
+    icon: "chart",
     title: "Built to Last",
-    desc: "IAM is being built as a real company with systems, standards, and a team — not a freelance operation dependent on one person.",
+    desc: "Documented systems, defined standards, and a team that can deliver consistently — so quality does not depend on who happens to be available.",
   },
 ] as const;
 
 const TEAM = [
   {
-    name: "Zack",
-    role: "Director of Business Operations",
+    name: "Zachary Dieujuste",
+    role: "Managing Partner",
     bio: "Systems, finance, planning, pricing, client coordination, and business development. Building IAM into a scalable company that delivers consistently.",
   },
   {
@@ -96,9 +97,10 @@ export default function About() {
               organizations using it.
             </p>
             <p>
-              We serve Greater Boston, Massachusetts, and New England — and we are
-              built to grow as a real company with systems, standards, and a team
-              that can deliver consistently.
+              We serve Greater Boston, Massachusetts, and New England. Every
+              engagement runs to documented standards — scope, preparation,
+              on-site execution and closeout — so the work is consistent
+              regardless of who is on site.
             </p>
           </div>
         </div>
@@ -119,7 +121,7 @@ export default function About() {
                 className="surface-card rounded-lg p-6 md:p-8 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="text-3xl">{v.icon}</span>
+                  <Icon name={v.icon} className="h-6 w-6 text-accent" />
                   <h3 className="text-xl font-semibold text-zinc-900">{v.title}</h3>
                 </div>
                 <p className="text-base text-zinc-600 leading-relaxed">{v.desc}</p>

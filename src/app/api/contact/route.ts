@@ -86,8 +86,10 @@ export async function POST(request: NextRequest) {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            from: "IAM Website <onboarding@resend.dev>",
-            to: ["zodzod11@gmail.com"],
+            // Sender must be on a domain verified in Resend; CONTACT_FROM_EMAIL
+            // lets that change without a code edit once the domain is verified.
+            from: process.env.CONTACT_FROM_EMAIL ?? "IAM Website <onboarding@resend.dev>",
+            to: [process.env.CONTACT_TO_EMAIL ?? "hello@impactaudiomedia.com"],
             subject: `New Inquiry: ${data.projectType} — ${data.name}`,
             text: formatSubmission(data),
           }),

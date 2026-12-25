@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description: "Live sound, video, lighting, and media production for events. IAM provides professional event production for churches, nonprofits, and organizations.",
 };
 
+import { Icon } from "@/components/ui/Icon";
 import { ServiceHero } from "@/components/sections/ServiceHero";
 import { ServiceProcess } from "@/components/sections/ServiceProcess";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,22 +13,22 @@ import { Button } from "@/components/ui/Button";
 
 const FEATURES = [
   {
-    icon: "🔊",
+    icon: "audio",
     title: "Audio",
     desc: "Live sound reinforcement, PA systems, wireless microphones, digital mixing, stage monitoring, and music playback — engineered for clarity and coverage.",
   },
   {
-    icon: "🎥",
+    icon: "video",
     title: "Video",
     desc: "Event video production, multi-camera recording, livestreaming, IMAG displays, and camera operation for events that need more than just audio.",
   },
   {
-    icon: "📸",
+    icon: "photo",
     title: "Photography & Media",
     desc: "Event photography, portrait/backdrop photography, media capture, and social-media-ready content — styled to match your event.",
   },
   {
-    icon: "💡",
+    icon: "light",
     title: "Lighting",
     desc: "Basic event lighting, stage lighting, uplighting, and production lighting designed to fit the mood and scale of your event.",
   },
@@ -89,7 +90,7 @@ export default function EventProduction() {
                 className="surface-card rounded-lg p-6 md:p-8 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="text-3xl">{f.icon}</span>
+                  <Icon name={f.icon} className="h-6 w-6 text-accent" />
                   <h3 className="text-xl font-semibold text-zinc-900">{f.title}</h3>
                 </div>
                 <p className="text-base text-zinc-600 leading-relaxed">{f.desc}</p>
@@ -135,13 +136,13 @@ export default function EventProduction() {
             Investment
           </h2>
           <p className="mt-6 text-lg text-zinc-400 leading-relaxed">
-            Every event is scoped to your specific needs. Most single-room event
-            productions range from <span className="text-accent font-semibold">$1,250 to $5,500</span>,
-            depending on equipment, crew, and complexity.
+            Every event is scoped to the room, the program, and the audience.
+            After we understand your event, we send a written scope and a fixed
+            price for the work — equipment, crew, transport and timelines
+            included, with exclusions named.
           </p>
           <p className="mt-4 text-zinc-500">
-            We provide a detailed, transparent quote after learning about your
-            event — no surprises.
+            We would rather quote accurately than quote low and renegotiate later.
           </p>
           <div className="mt-10">
             <Button href="/contact" variant="primary" size="lg">
