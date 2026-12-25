@@ -89,7 +89,7 @@ Two systems, deliberately narrow. Full evidence and rationale:
 | System | Role | Notes |
 |---|---|---|
 | Google Analytics 4 (`G-2D87VN5GLL`) | **Primary commercial measurement** | Loaded directly from `src/components/analytics/GoogleAnalytics.tsx`. No GTM — container `GTM-P92CZKQH` is unused on purpose; running both double-counts page views. |
-| Vercel Web Analytics + Speed Insights | Traffic and performance only | Gated to production hostnames; no custom events, so nothing is counted twice. |
+| Vercel Web Analytics + Speed Insights | Traffic and performance only | Gated to production hostnames; no custom events, so nothing is counted twice. **Their dashboard toggles are still off** — production issues no `/_vercel/*` request until enabled. |
 
 Rules the code enforces:
 

@@ -200,8 +200,8 @@ Full evidence in **`ANALYTICS-V1.1.md`**. Summary:
 
 | Workstream | State |
 |---|---|
-| GA4 `G-2D87VN5GLL` | **Configured and independently verified in a headless browser**; dashboard receipt pending. Direct gtag install — GTM `GTM-P92CZKQH` intentionally unused |
-| Vercel Web Analytics | Installed and gated to production hosts; Vercel dashboard toggle outstanding |
+| GA4 `G-2D87VN5GLL` | **Collecting** — production hit accepted by Google (`204`); one `page_view` per route. Direct gtag install — GTM `GTM-P92CZKQH` intentionally unused |
+| Vercel Web Analytics | Installed and gated to production hosts — **provably not collecting yet**: production issues zero `/_vercel/insights/*` requests until the dashboard toggle is on |
 | Vercel Speed Insights | Installed, same gate, same toggle; free tier, no add-on purchased |
 | Search Console | **Verified** — 9/9 sitemap URLs, canonicals and robots.txt confirmed live (no change needed) |
 | Privacy policy | Rewritten to match the deployed tools |

@@ -142,9 +142,29 @@ Every assertion below is from that run, not from reading the code.
 | 12 | No Vercel requests off production | **PASS** | 0 `/_vercel/*` requests across load + navigation on localhost; both loader scripts requested on `www.impactaudiomedia.com` |
 | 13 | Build | **PASS** | `pnpm build` clean, 14 routes |
 
-**Cannot be verified without the accounts:** that the events arrive in GA4 Realtime,
-that enhanced measurement is actually off, that Vercel's dashboard receives data, and
-EEA consent-mode behaviour. These are in §6, not marked complete.
+### Production verification after deployment (same day, real browser, real endpoints)
+
+| Observation | Result |
+|---|---|
+| `googletagmanager.com/gtag/js?id=G-2D87VN5GLL` | **200** |
+| `POST google-analytics.com/g/collect` | **204 twice** — Google accepted the hit |
+| Event payloads on `/services/church-av` | exactly **1** `page_view` (+ `service_view`) batched in one POST; the second POST is GA4's session ping with no event name |
+| `dataLayer` on production | `js` → 2× consent → `config` (send_page_view:false) → 1× `page_view` with `page_location` stripped of query strings |
+| `/_vercel/insights/*` and `/_vercel/speed-insights/*` | **zero requests** — see below |
+
+Two POSTs per load is GA4 batching, not double counting: only one carries `en=page_view`.
+
+**The Vercel side is installed but provably inactive.** Production issued *no* request
+at all for either Vercel script, which means the dashboard toggle in §6.4 has not been
+switched on yet. This is measured, not assumed.
+
+One legitimate page view was produced by this verification (a real browser on the
+production hostname). It is not a lead and should not be counted as traffic from a
+campaign.
+
+**Still requiring the accounts:** that GA4 Realtime visibly lists these hits, that
+enhanced measurement is actually off, Vercel dashboard receipt, and EEA
+consent-mode behaviour. These are in §6, not marked complete.
 
 ---
 
@@ -253,9 +273,9 @@ pass through the browser, so it produced no analytics event. The whole sprint ad
 
 | Area | Classification | Meaning |
 |---|---|---|
-| GA4 | **Configured and independently verified** — dashboard receipt pending | Code and browser behaviour proven; property settings and Realtime confirmation are account actions |
-| Vercel Web Analytics | **Installed and configured** — collection unverified | Package armed, gated to production; Vercel dashboard toggle outstanding |
-| Vercel Speed Insights | **Installed and configured** — collection unverified | Same |
+| GA4 | **Collecting** — Google returned 204 to a real production hit | Property settings (enhanced measurement off, retention, internal-traffic filter) and a Realtime look remain account actions |
+| Vercel Web Analytics | **Installed — confirmed not yet collecting** | Production issues zero `/_vercel/insights/*` requests until the dashboard toggle is enabled |
+| Vercel Speed Insights | **Installed — confirmed not yet collecting** | Same; no paid add-on purchased |
 | Privacy policy | **Verified accurate** for current data collection | Rewritten in this release |
 | Search Console | **Verified** | Domain property, 9/9 sitemap URLs, canonicals, robots.txt all confirmed live |
 | Contact form | **Delivery verified at provider acceptance only** | Resend domain verified; inbox confirmation outstanding |
