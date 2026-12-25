@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Impact - Audio & Media",
+  title: "Event Production, AV Integration & Ministry Support in New England",
   description:
-    "Live event production, AV system design, and church technical training for organizations across New England. Audio, video, lighting, and media — done with impact.",
+    "Impact - Audio & Media provides live event production, AV systems integration, and church ministry technology support across Greater Boston and New England.",
 };
 
 

@@ -109,6 +109,13 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (err) {
+    // Malformed request bodies are a client error, not a server fault.
+    if (err instanceof SyntaxError) {
+      return NextResponse.json(
+        { error: "We could not read that request. Please try again." },
+        { status: 400 },
+      );
+    }
     console.error("Contact form error:", err);
     return NextResponse.json(
       { error: "Something went wrong. Please try again or email us directly at hello@impactaudiomedia.com." },
