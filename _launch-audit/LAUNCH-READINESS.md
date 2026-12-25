@@ -2,7 +2,7 @@
 
 **Post-launch verification · 24 December 2026**
 **Production:** https://www.impactaudiomedia.com · apex 308 → www
-**Classification: 🟠 AMBER — live and technically sound; not yet safe to promote commercially**
+**Classification: 🟠 AMBER (revised 24 Dec — see §10) — live and honest; blocked only on account configuration**
 
 Two conditions stand between AMBER and GREEN, and neither is a website defect: a **DMARC record** and **confirmed lead delivery**. Both are account/DNS actions, not code — §4.
 
@@ -124,7 +124,7 @@ Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing
 **Blocking commercial promotion**
 
 1. **DMARC absent.** Anyone can spoof the domain. Add `v=DMARC1; p=none; rua=mailto:hello@impactaudiomedia.com` now, then move to `quarantine` after a week of reports.
-2. **Lead delivery unconfirmed / fails silently.** Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (on a domain verified in Resend), then submit one real inquiry and confirm it lands. Until then, **make the failure loud**: at minimum, log a distinct error and consider a fallback recipient.
+2. **Lead delivery requires configuration — now fails loudly.** As of §10 the form no longer reports false success: with `RESEND_API_KEY`/`CONTACT_FROM_EMAIL` unset it returns **503 `misconfigured`** and the client shows a prefilled mailto fallback. Set the three env vars against a Resend-verified subdomain, then confirm one real inquiry lands at `hello@`.
 3. **No rate limiting.** Five rapid POSTs all returned 200. Now that the URL is public this is an inbox-flooding and Resend-quota vector. Needs per-IP limiting (Vercel WAF / Upstash / Turnstile).
 
 **Non-blocking, for the January revision**
@@ -196,3 +196,60 @@ Nav `&dtrif;` entity · 40+ emoji icons → SVG set · unapproved public pricing
 | Rollback | `git revert` of the commits above; each is isolated |
 
 **Push note:** the HTTPS credential in Keychain is read-only (403). Pushes go over SSH. Fix with `git remote set-url origin git@github.com:zodzod11/IAM-Website.git`.
+
+
+---
+
+## 10 · Remediation — 24 December 2026
+
+Scope: AMBER → GREEN. No redesign; four code areas plus documentation.
+
+### Agents used
+
+| Capability | Agent | What it produced |
+|---|---|---|
+| Infrastructure / email auth | **oracle** | Full DNS + DMARC instruction sheet: exact record types for the Resend subdomain, the `sp=` inheritance trap, and evidence-gated quarantine→reject thresholds that replace the time-based advice previously in §5 |
+| Development | **fixer** | Status-code matrix, redacted-logging design, `reply_to` field confirmation, `formatSubmission` PII leak, missing fetch timeout, origin check, and the honest verdict that **no stateless scheme rate-limits across serverless instances** |
+| Business operations | **analyst** | Inquiry ownership (first-touch founder; Zack until then), two-business-day commitment, paste-ready Sales Pipeline row, and the four register/OS entries |
+| Independent QA | **tester** | Run aborted by the harness; the matrix below was executed directly by the orchestrator instead |
+
+The nine project-local agents in `.pi/agents/` are read-only (`read, grep, find, ls, bash`), so all code changes were made by the orchestrator. The four live agents above supplied the designs and reviews.
+
+### Changes implemented
+
+| Area | Change |
+|---|---|
+| **Truthful status** | `success` is now only `{ok:true, code:"delivered"}` when Resend returns 2xx. Misconfiguration → **503**, provider 4xx → **502**, provider 429/5xx → **503**, timeout → **504**, validation → **400**, oversize → **413**, wrong content type → **415**, cross-origin → **403**, rate limit → **429**. Every failure carries `ref` and a mailto instruction. |
+| **`reply_to`** | Resend payload now sets `reply_to: [customer]` — replying in the inbox reaches the customer, not the sending subdomain (which has no mailbox). |
+| **PII** | `formatSubmission()` no longer logs. One redacted JSON line per submission: `ref`, `projectType`, `emailDomain`, `detailsChars`, `outcome`, `providerStatus`, `providerName`. Name/message/local-part never logged. Resend's `message` field (which echoes addresses) is never logged. |
+| **Correlation id** | `inq_` + 10 hex, generated before any branch, present in logs, the email subject (`[inq_x] New inquiry: …`), the email body, and the HTTP response. |
+| **Abuse protection** | Shared fixed-window limiter (5 / 10 min) via any Redis-compatible REST store — **no package**, 2 env vars. Falls back to a per-instance window, logged as `degraded:"no_shared_store"`, fail-open so a store outage cannot close the lead pipeline. Order: origin → content-type → declared size → limit → parse → honeypot → validate → send. |
+| **Hardening** | 20 KB cap (header + body), 5 s provider timeout with one retry on 429/5xx only, `maxDuration = 15`, project-type enum, attendance/date validation, control-character stripping, `Cache-Control: no-store` on every response. |
+| **Client** | Failure banner is `role="alert"` and renders a **prefilled mailto** (subject + all fields + reference) so a failed send never loses the inquiry; double-submit guard; tolerant of non-JSON platform errors; success copy now says "usually within two business days". |
+| **Hygiene** | Deleted tracked stray file `src/app/robots 2.ts`; `.env.example` documents all five variables. |
+
+Commits: `4b57889` (route + client), plus docs.
+
+### Verified against production
+
+| Test | Result |
+|---|---|
+| Valid submission | `503 {"ok":false,"code":"misconfigured","ref":"inq_…"}` — **no false success** |
+| Missing fields / bad email | `400` + `fields` map |
+| Malformed JSON | `400 invalid_payload` |
+| Honeypot filled | `200 {"ok":true,"code":"accepted"}` — opaque to bots, distinct from `delivered` |
+| 7 rapid submissions | `503×5` then **`429` ×2**, `Retry-After: 599` |
+| >20 KB body | `413` |
+| `Content-Type: text/plain` | `415` |
+| `Origin: https://evil.example` | `403` |
+| Client bundle scan (7 chunks) | zero references to `resend`, `re_`, `RESEND_API_KEY`, `KV_REST_API`, `CONTACT_FROM_EMAIL` |
+
+### Account actions required from Zack
+
+1. **Verify `notify.impactaudiomedia.com` in Resend** — add the TXT/MX records from the Resend dashboard (copy verbatim; do not retype the DKIM key). Leave root MX, root SPF and `google._domainkey` untouched.
+2. **Set Vercel env vars** (production): `RESEND_API_KEY`, `CONTACT_FROM_EMAIL=IAM Website <website@notify.impactaudiomedia.com>`, `CONTACT_TO_EMAIL=hello@impactaudiomedia.com`.
+3. **Optional, free, 2 minutes:** create an Upstash Redis database and set `KV_REST_API_URL` + `KV_REST_API_TOKEN`. This is what makes the limiter cross-instance.
+4. **Publish DMARC at `p=none`** (`_dmarc` TXT, `rua=mailto:dmarc-reports@…`, `adkim=r; aspf=r`). Ramp on evidence per the oracle sheet, not on a calendar.
+5. **Confirm delivery**: after (1)+(2), submit one inquiry and check `hello@` — subject `[inq_…] New inquiry: …`.
+
+**Until (1) and (2) are done the form is visibly unavailable and every submission is refused.** That is the intended, honest state: the alternative was silently discarding leads. The mailto fallback keeps conversions possible in the interim.

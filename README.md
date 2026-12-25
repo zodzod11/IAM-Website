@@ -80,3 +80,17 @@ placeholder accent (#c8963e) until the final IAM brand palette is approved.
 # Push to GitHub, then deploy with Vercel:
 pnpm dlx vercel
 ```
+
+## Contact form configuration
+
+The contact form posts to `/api/contact` and sends via Resend. It **fails honestly**: if configuration is missing it returns `503 misconfigured` rather than reporting a false success.
+
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Resend API key (required in production) |
+| `CONTACT_FROM_EMAIL` | Verified sender, e.g. `IAM Website <website@notify.impactaudiomedia.com>` (required in production) |
+| `CONTACT_TO_EMAIL` | Inquiry inbox — defaults to `hello@impactaudiomedia.com` |
+| `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Optional Redis-compatible store for cross-instance rate limiting (Upstash free tier). Without it the limiter is per-instance. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for sitemap, robots, structured data |
+
+Inquiry routing: `hello@` is the public inquiry address; `zack@` is direct Managing Partner correspondence; automated mail is sent as `website@notify.impactaudiomedia.com`.
