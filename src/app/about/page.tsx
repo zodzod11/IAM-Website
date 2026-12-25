@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description: "Impact - Audio & Media helps organizations communicate and create experiences through better audio, video, and media. Serving New England.",
 };

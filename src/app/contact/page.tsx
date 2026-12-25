@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: "Request a quote for event production, AV systems, or church AV training. IAM serves organizations across New England.",
 };

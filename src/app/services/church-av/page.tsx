@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/church-av" },
   title: "Church AV & Ministry Support",
   description: "AV training, support and long-term care for churches. IAM helps ministry teams build reliable worship technology, develop volunteers and plan improvements over time.",
 };

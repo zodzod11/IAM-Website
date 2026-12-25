@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Event Production, AV Integration & Ministry Support in New England",
   description:
     "Impact - Audio & Media provides live event production, AV systems integration, and church ministry technology support across Greater Boston and New England.",

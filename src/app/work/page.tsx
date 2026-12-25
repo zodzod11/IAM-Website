@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work" },
   title: "Our Work",
   description: "Selected event production work from Impact - Audio & Media, serving organizations across New England.",
 };
@@ -39,8 +40,8 @@ export default function Work() {
             Our Work
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-zinc-400 md:text-xl leading-relaxed">
-            A first look at the work. We are documenting each project as it
-            closes, so this page grows with the company rather than ahead of it.
+            Selected projects, documented as they close. Each entry shows the scope
+            we were given, what we delivered, and what the client received.
           </p>
         </div>
       </section>

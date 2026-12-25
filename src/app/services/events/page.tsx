@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/events" },
   title: "Event Production",
   description: "Live sound, video, lighting, and media production for events. IAM provides professional event production for churches, nonprofits, and organizations.",
 };

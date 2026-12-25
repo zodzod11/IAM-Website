@@ -12,9 +12,17 @@ type ContactPayload = {
   honeypot?: string;
 };
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** Single-line fields must not carry header-style line breaks. */
+function oneLine(v: unknown, max = 200): string | undefined {
+  if (typeof v !== "string") return undefined;
+  return v.replace(/[\r\n]+/g, " ").trim().slice(0, max);
+}
+
 function validate(body: Record<string, unknown>): body is ContactPayload {
   if (typeof body.name !== "string" || body.name.trim().length === 0) return false;
-  if (typeof body.email !== "string" || !body.email.includes("@")) return false;
+  if (typeof body.email !== "string" || !EMAIL_RE.test(body.email.trim())) return false;
   if (typeof body.projectType !== "string" || body.projectType.length === 0)
     return false;
   if (typeof body.details !== "string" || body.details.trim().length < 10)
@@ -52,7 +60,27 @@ function formatSubmission(data: ContactPayload): string {
  */
 export async function POST(request: NextRequest) {
   try {
-    const body: Record<string, unknown> = await request.json();
+    const raw = await request.text();
+
+    // Reject oversized payloads before parsing (spam / quota protection).
+    if (raw.length > 20_000) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(raw) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json(
+        { error: "We could not read that request. Please try again." },
+        { status: 400 },
+      );
+    }
+
+    for (const field of ["name", "organization", "email", "phone", "projectType", "eventDate", "attendees"] as const) {
+      if (field in body) body[field] = oneLine(body[field]);
+    }
+    if (typeof body.details === "string") body.details = body.details.slice(0, 5000);
 
     // ── Spam check (silently reject bots) ─────────
     if (isSpam(body)) {
@@ -109,13 +137,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (err) {
-    // Malformed request bodies are a client error, not a server fault.
-    if (err instanceof SyntaxError) {
-      return NextResponse.json(
-        { error: "We could not read that request. Please try again." },
-        { status: 400 },
-      );
-    }
     console.error("Contact form error:", err);
     return NextResponse.json(
       { error: "Something went wrong. Please try again or email us directly at hello@impactaudiomedia.com." },
