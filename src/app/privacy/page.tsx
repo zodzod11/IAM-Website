@@ -19,9 +19,9 @@ export default function Privacy() {
         <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-sm text-zinc-500">Last updated: December 2026</p>
+        <p className="mt-2 text-sm text-zinc-400">Last updated: December 2026</p>
 
-        <div className="mt-10 space-y-8 text-zinc-300 leading-relaxed text-base">
+        <div className="mt-10 space-y-8 text-zinc-300 leading-relaxed text-[1rem]">
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">Information We Collect</h2>
             <p>

@@ -1,4 +1,4 @@
-type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "onSurface";
 type ButtonSize = "sm" | "md" | "lg";
 
 type ButtonProps = {
@@ -20,10 +20,12 @@ type ButtonProps = {
  *   primary   → solid accent bg, white text (default)
  *   secondary → outlined, accent border + text
  *   ghost     → transparent, light text, for dark sections
+ *   onSurface → for light surface cards; uses --accent-ink so the border
+ *               and label meet WCAG AA (the base accent does not)
  *
  * Sizes:
  *   sm → text-sm, smaller padding
- *   md → text-base, default
+ *   md → text-[1rem], default
  *   lg → text-lg, larger
  */
 export function Button({
@@ -41,13 +43,15 @@ export function Button({
     // Size
     size === "sm" ? "px-4 py-2 text-sm rounded" :
     size === "lg" ? "px-8 py-4 text-lg rounded" :
-    "px-6 py-3 text-base rounded",
+    "px-6 py-3 text-[1rem] rounded",
     // Variant
     variant === "primary"
       ? "bg-accent text-white hover:bg-accent-hover hover:-translate-y-0.5"
       : variant === "secondary"
         ? "border-2 border-accent text-accent bg-transparent hover:bg-accent hover:text-white hover:border-accent"
-        : "border border-white/20 text-white bg-transparent hover:bg-white/10",
+        : variant === "onSurface"
+          ? "border-2 border-accent-ink text-accent-ink bg-transparent hover:bg-accent-ink hover:text-white"
+          : "border border-white/20 text-white bg-transparent hover:bg-white/10",
     className,
   ]
     .filter(Boolean)

@@ -196,7 +196,7 @@ export function Navbar() {
                 onClick={close}
                 data-cta="nav_mobile_request_quote"
                 data-surface="nav_mobile"
-                className="flex w-full items-center justify-center py-4 text-base font-medium rounded bg-accent text-white"
+                className="flex w-full items-center justify-center py-4 text-[1rem] font-medium rounded bg-accent text-white"
               >
                 Request a Quote
               </a>

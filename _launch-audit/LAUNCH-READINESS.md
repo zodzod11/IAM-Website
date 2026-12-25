@@ -205,7 +205,7 @@ Full evidence in **`ANALYTICS-V1.1.md`**. Summary:
 | Vercel Speed Insights | Installed, same gate, same toggle; free tier, no add-on purchased |
 | Search Console | **Verified** — 9/9 sitemap URLs, canonicals and robots.txt confirmed live (no change needed) |
 | Privacy policy | Rewritten to match the deployed tools |
-| Contact form | **Resend sending domain now verified** — production returned `200 {code:"delivered"}` for a labelled test (`inq_732f52fdf5`). Inbox confirmation still with Zack |
+| Contact form | **Delivery verified end to end** — `inq_970dd319dd` archived in the IAM General Inquiries Google Group and received in Gmail; reply-to proven both ways. See §14 |
 | Lead measurement | `generate_lead` fires only on provider acceptance; honeypot and failures excluded and tested |
 
 Account toggles that must be done or the numbers will be wrong: GA4 enhanced
@@ -391,3 +391,53 @@ Approval required: **Yes — Managing Partner.** Reasons: record accuracy; no co
 ### Founder OS — `Scorecard`
 
 `New Leads` should read **0 verified** until the first real inquiry is seen. Do not enter audit test submissions.
+
+---
+
+## 14 · Launch closeout — 25 December 2026
+
+The website is **launch-closed**. This section is the final state; `ANALYTICS-V1.1.md` is
+the evidence annex. No redesign is authorised or scheduled. The V1.2 review on
+**24 January 2027** stands (§8), and its measurement plan is preserved in
+`ANALYTICS-V1.1.md` §9.
+
+### What closed today
+
+| Item | Evidence |
+|---|---|
+| Inquiry delivery, end to end | `inq_970dd319dd` accepted by Resend, archived in the **IAM General Inquiries** Google Group, received in Zack's Gmail |
+| Customer reply-to | a reply from `zack@impactaudiomedia.com` reached the external test account |
+| GA4 collection | Realtime showed `generate_lead`; a production hit was accepted by Google (`204`); one `page_view` per route |
+| Lead counting is truthful | honeypot and all failure paths excluded, independently tested |
+| Privacy disclosure | policy matches the deployed tools, cookies, retention and no-sale position |
+| Search Console | domain verified, 9/9 sitemap URLs, canonicals and robots.txt live |
+| Contact-surface accessibility | 0 text nodes below 4.5:1 in idle, success and error states; invisible `text-base` bug removed |
+| Delivery semantics | `code:"delivered"` is **provider acceptance**; inbox receipt is now separately proven for one message |
+
+### What is now the real blocker (not the website)
+
+1. **No durable inquiry store.** A submission that fails at the provider leaves no record
+   anywhere — the only trace is ephemeral Vercel stdout. Requirements are in
+   `ANALYTICS-V1.1.md` §13. This is the highest-value V1.2 item and it is small.
+2. **No named daily reader of the inquiry inbox.** Delivery is proven; ownership is not.
+   Two business days is a published promise that needs a person behind it.
+3. **Insurance / COI unbound.** The site can now collect a real paid inquiry; the booking
+   cannot close without a certificate (AGENTS.md §7 marks this urgent before paid work).
+4. **Palette decision.** 72 text nodes across 7 pages remain below 4.5:1, all resolving to
+   one choice: the final accent, and whether primary buttons carry white or dark text.
+   The accent is still the placeholder `#c8963e`.
+
+None of these is a reason to reopen website development before 24 January.
+
+### Deliberately not done
+
+Website redesign, new service pages, CRM, Google Business Profile, Microsoft Clarity,
+advertising, paid analytics tiers, and the durable store itself — all unchanged in the
+V1.2 backlog or deferred by instruction.
+
+### Test traffic
+
+The 25 December submissions and page views are test traffic, not commercial leads. Both
+`generate_lead` events predate the first real inquiry and are excluded from the January
+funnel by rule. `New Leads` on the Scorecard remains **0 verified** until a non-test
+inquiry is confirmed in the archive.

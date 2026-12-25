@@ -33,7 +33,7 @@ export default function Work() {
         }}
       >
         <div className="max-w-4xl text-center">
-          <p className="text-sm font-medium text-zinc-500 mb-4 tracking-wider uppercase">
+          <p className="text-sm font-medium text-zinc-400 mb-4 tracking-wider uppercase">
             Impact - Audio &amp; Media
           </p>
           <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
@@ -85,7 +85,7 @@ export default function Work() {
                   </div>
 
                   <p className="text-sm text-zinc-500">{project.client}</p>
-                  <p className="mt-4 text-base text-zinc-600 leading-relaxed">
+                  <p className="mt-4 text-[1rem] text-zinc-600 leading-relaxed">
                     {project.description}
                   </p>
                 </div>

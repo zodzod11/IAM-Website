@@ -100,7 +100,7 @@ export function GoogleAnalytics() {
 
     let cancelled = false;
     let attempts = 0;
-    let frame = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     const send = () => {
       if (cancelled) return;
@@ -114,7 +114,7 @@ export function GoogleAnalytics() {
       flushPending();
       lastSent.current = pathname;
 
-      // The title is read a frame after the route commit: Next.js applies
+      // The title is read shortly after the route commit: Next.js applies
       // the new metadata in the same commit, and reading it earlier
       // produces blank titles on every client-side navigation.
       const title = document.title;
@@ -132,13 +132,15 @@ export function GoogleAnalytics() {
       }
     };
 
-    frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(send);
-    });
+    // A timer, not requestAnimationFrame: rAF does not run in a hidden or
+    // backgrounded tab, which would silently drop the page view for anyone
+    // who opens the site in a background tab. Metadata is applied within a
+    // frame, so 60 ms is enough for the title to be correct.
+    timer = setTimeout(send, 60);
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
+      if (timer) clearTimeout(timer);
     };
   }, [pathname]);
 

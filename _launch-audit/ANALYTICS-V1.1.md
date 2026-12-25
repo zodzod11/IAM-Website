@@ -162,6 +162,28 @@ One legitimate page view was produced by this verification (a real browser on th
 production hostname). It is not a lead and should not be counted as traffic from a
 campaign.
 
+### Manual end-to-end verification (25 December 2026, ~09:56 ET, by the Managing Partner)
+
+| Observed | Result |
+|---|---|
+| `inq_970dd319dd` accepted by Resend, **archived in the IAM General Inquiries Google Group**, and received in Zack's Gmail | **inbox receipt confirmed** |
+| Reply from `zack@impactaudiomedia.com` reached the external customer test account | **reply-to confirmed both directions** |
+| GA4 Realtime | **two** `generate_lead` events |
+| GA4 Key Events panel | **empty** |
+
+The two events are **not** a double-count defect. `generate_lead` has exactly one
+emitter, and it fires after a single response, guarded by a synchronous `useRef` plus a
+disabled submit button; QA confirmed three programmatic submits produce one POST and one
+event. Two events therefore mean two submissions, each with its own `inq_…` reference.
+**Settle it by reading `inquiry_ref` on each hit** (Realtime → `generate_lead` → parameter
+detail, or an Exploration with `inquiry_ref` as the secondary dimension). Identical refs
+would mean a defect; distinct refs close the question.
+
+The Key Events panel is empty for two unrelated reasons, both account-side: `generate_lead`
+has never been **marked as a key event**, and key-event reporting runs on the standard
+pipeline (24–48 h lag) rather than Realtime. An empty Key Events panel is **not** evidence
+of zero leads.
+
 **Still requiring the accounts:** that GA4 Realtime visibly lists these hits, that
 enhanced measurement is actually off, Vercel dashboard receipt, and EEA
 consent-mode behaviour. These are in §6, not marked complete.
@@ -209,83 +231,117 @@ disappear silently. Watch for it rather than paying.
 
 **Required before the numbers mean anything (in order):**
 
-1. **GA4 → Admin → Data collection → Enhanced measurement: turn OFF "Page changes
+1. **GA4 → Admin → Data display → Key events → mark `generate_lead` as a key event.**
+   Without this the Key Events panel stays empty and conversions never appear in
+   standard reports. Expect 24–48 h before it populates.
+2. **GA4 → Admin → Data collection → Enhanced measurement: turn OFF "Page changes
    based on browser history events" and OFF "Outbound clicks".** Without the first,
    every page view is doubled. Without the second, a future mailto anchor could leak
    message content.
-2. **GA4 → Admin → Data retention → 14 months** (default is 2).
-3. **Confirm Google Signals / Ads personalisation / remarketing remain OFF.**
-4. **Vercel dashboard → the `website` project → Analytics tab → Enable**, and
+3. **GA4 → Admin → Data retention → 14 months** (default is 2).
+4. **Confirm Google Signals / Ads personalisation / remarketing remain OFF.**
+5. **Vercel dashboard → the `website` project → Analytics tab → Enable**, and
    **Speed Insights → Enable**. The packages are deployed but Vercel only serves the
    beacon endpoints after the toggle. Until then the components request a 404 path.
-5. **Confirm the test inquiry arrived** (see §7): subject `[inq_732f52fdf5] New
+6. **Confirm the test inquiry arrived** (see §7): subject `[inq_732f52fdf5] New
    inquiry: other — AUTOMATED QA - ignore`. Reply to it once to prove the reply-to
    reaches a real person.
-6. **Decide on the GTM container `GTM-P92CZKQH`** — leave unpublished or delete.
-7. **Exclude internal traffic** in GA4 (Admin → Data filters → Internal traffic) using
+7. **Decide on the GTM container `GTM-P92CZKQH`** — leave unpublished or delete.
+8. **Exclude internal traffic** in GA4 (Admin → Data filters → Internal traffic) using
    the office/home IP, or accept that self-visits inflate every denominator.
-8. **Search Console → GA4 link.** If the GA4 property is under a different Google
+9. **Search Console → GA4 link.** If the GA4 property is under a different Google
    account than Search Console, sign in to each and use
    *Search Console → Settings → Associations → Associate → Google Analytics*, or
    *GA4 → Admin → Product links → Search Console links → Link*. Confirm the property
    is the same one holding `G-2D87VN5GLL`. Search Console itself is already verified
    with all 9 sitemap URLs discovered, so no action is needed there.
-9. Optional, only if a phone number is published or a PDF is added: those two events
+10. Optional, only if a phone number is published or a PDF is added: those two events
    arm themselves automatically.
 
 ---
 
 ## 7 · Contact form delivery status
 
-**The Resend sending domain is now verified.** A clearly labelled test inquiry was
-submitted to production on 25 December 2026:
+**Confirmed end to end, both directions, on 25 December 2026 at ~09:56 ET.**
 
-```
-POST https://www.impactaudiomedia.com/api/contact
-→ 200 {"ok":true,"code":"delivered","ref":"inq_732f52fdf5"}
-```
+| Level | Evidence | State |
+|---|---|---|
+| Provider acceptance | `POST /api/contact` → `200 {"ok":true,"code":"delivered","ref":"inq_970dd319dd"}` | **proven** |
+| Resend delivery | message present in the **IAM General Inquiries Google Group** archive and in Zack's Gmail | **proven** |
+| Reply-to | a reply from `zack@impactaudiomedia.com` reached the external customer test account | **proven** |
+| Human read | not established by any evidence here | not claimed |
 
-Earlier production submissions returned `403 — Domain not verified`. That failure is
-gone, and DNS supports it: the Resend DKIM record at
-`resend._domainkey.notify.impactaudiomedia.com` resolves, `send.notify.impactaudiomedia.com`
-has both its MX record and its SPF (`v=spf1 include:_spf.google.com ~all` remains intact
-on the apex for Google Workspace), and DMARC is published at `p=none; adkim=r; aspf=r`.
+DNS supports the result: DKIM at `resend._domainkey.notify.impactaudiomedia.com`
+resolves, `send.notify.impactaudiomedia.com` publishes both MX and SPF, the apex keeps
+`v=spf1 include:_spf.google.com ~all` for Workspace, and DMARC is at
+`p=none; adkim=r; aspf=r`.
 
-Two control submissions confirm the status matrix is honest and that neither creates a lead:
+### Delivery semantics — the wording to use
+
+The API's `code:"delivered"` means *the provider accepted the message*. It has never
+meant the message was received, and it must not be described that way.
+
+- **Internal record:** "accepted by Resend (2xx), observed in the group archive and in
+  the inbox, reply path verified — one labelled message."
+- **Client-facing:** "Your inquiry has been sent to our team. We usually reply within
+  two business days." (unchanged; do not upgrade this to a delivery guarantee)
+- **Never:** "delivered", "we received your message" as an automatic claim, or any
+  reliability percentage. Two business days is a working commitment, not a measured metric.
+
+### Control submissions
 
 | Submission | Response | Email sent | Analytics |
 |---|---|---|---|
-| Valid, labelled `AUTOMATED QA` | `200 {"ok":true,"code":"delivered"}` | Yes (provider accepted) | none — submitted server-side by curl, not through a browser |
-| Honeypot filled | `200 {"ok":true,"code":"accepted"}` | **No** | `inquiry_suppressed` only; **0** `generate_lead` — verified in QA |
+| Valid, labelled `AUTOMATED QA` (server-side curl) | `200 {"ok":true,"code":"delivered"}` | Yes | none — no browser, no tag |
+| Honeypot filled | `200 {"ok":true,"code":"accepted"}` | **No** | `inquiry_suppressed` only; **0** `generate_lead` |
 | Invalid payload | `400 {"ok":false,"code":"invalid_payload"}` | No | `inquiry_failed`; 0 `generate_lead` |
 
-**What is still not established:** that the message landed in `hello@` rather than in
-spam, and that a reply from the inbox reaches the customer. Provider acceptance is not
-delivery, and this report does not claim it. Those two facts need Zack.
+### Count of record — corrected
 
-The test submission must be excluded from lead reporting — it is labelled and did not
-pass through the browser, so it produced no analytics event. The whole sprint adds
-**zero real leads**; the funnel's first real number starts now.
+Three systems, three different jobs. None replaces another:
 
----
+| System | Holds | Counts |
+|---|---|---|
+| **Durable store** (not built yet) | every submission, including ones that never became email | **intent** — the ledger to build |
+| **Google Group archive** | only messages that were actually sent and arrived | **delivery** |
+| **GA4** | browser-side events | **attribution only** |
+
+The group archive is durable and independently retained, but it is **structurally
+incomplete**: a submission that fails at `misconfigured`, `provider_rejected`,
+`provider_unavailable`, `timeout` or `rate_limited` produces no email at all and therefore
+no archive entry. Until a store exists, failed inquiries have **no count of record** —
+their only trace is a redacted line in Vercel stdout, which expires.
+
+Mismatch rules: an archive message is a lead even if GA4 missed it (ad blocker). A GA4
+`generate_lead` with **no** matching archive message is the highest-value alert in the
+funnel — the provider accepted a message that never arrived, and the customer believes we
+have it. Chase it the same day.
+
+### Test traffic
+
+Both 25 Dec events and the labelled submission are test traffic, not commercial leads.
+They are excluded by rule, not by memory: a reserved label, a `is_test` flag written
+server-side at insert once a store exists, and GA4's internal-traffic filter as a
+backstop. The January funnel number starts at zero.
 
 ## 8 · Launch-readiness classification
 
-| Area | Classification | Meaning |
+| Area | Classification | Basis |
 |---|---|---|
-| GA4 | **Collecting** — Google returned 204 to a real production hit | Property settings (enhanced measurement off, retention, internal-traffic filter) and a Realtime look remain account actions |
-| Vercel Web Analytics | **Installed — confirmed not yet collecting** | Production issues zero `/_vercel/insights/*` requests until the dashboard toggle is enabled |
-| Vercel Speed Insights | **Installed — confirmed not yet collecting** | Same; no paid add-on purchased |
-| Privacy policy | **Verified accurate** for current data collection | Rewritten in this release |
-| Search Console | **Verified** | Domain property, 9/9 sitemap URLs, canonicals, robots.txt all confirmed live |
-| Contact form | **Delivery verified at provider acceptance only** | Resend domain verified; inbox confirmation outstanding |
-| Lead measurement | **Reliable** | `generate_lead` only on provider acceptance; failures and honeypot excluded and tested |
+| GA4 | **Collecting and verified** | Google returned `204` to a real production hit; one `page_view` per route; Realtime showed `generate_lead`. Property settings + key-event marking remain account actions |
+| Vercel Web Analytics | **Installed — confirmed not collecting** | Production issues zero `/_vercel/insights/*` requests until the dashboard toggle is on |
+| Vercel Speed Insights | **Installed — confirmed not collecting** | Same; no paid add-on |
+| Privacy policy | **Verified accurate** | Names both processors, discloses cookies, retention and the no-sale position |
+| Search Console | **Verified** | Domain property, 9/9 sitemap URLs, canonicals and robots.txt confirmed live |
+| Contact form | **Delivery verified end to end** | Provider acceptance, group-archive receipt, inbox receipt and reply-to all observed on `inq_970dd319dd` |
+| Lead measurement | **Reliable** | `generate_lead` only on provider acceptance; honeypot and every failure path excluded, and tested |
+| Durable inquiry capture | **Not implemented — the main operational gap** | Failed inquiries have no count of record; see §10 and the requirements in §13 |
+| Accessibility (contact surface) | **Fixed and verified** | 0 text nodes below 4.5:1 in idle, success and error states |
+| Accessibility (sitewide) | **Open — needs a palette decision** | 72 nodes below 4.5:1 across 7 colour pairs; see §14 |
 
-Overall: the site moves from **zero measurement** to **measured, with three account
-toggles left**. It does not claim to be "analytics complete" until the toggles in §6.1–6.4
-are done and one session appears in GA4 Realtime.
-
----
+The website is **launch-closed**. Measurement is honest and verified; the remaining risk
+has moved from instrumentation to operations: nobody is yet named to read the inquiry
+inbox daily, failed inquiries leave no durable trace, and insurance/COI is unbound.
 
 ## 9 · January marketing measurement plan (review: 24 January 2027)
 
@@ -316,8 +372,9 @@ Pre-registered rules — write them down before the data:
 
 | Observed on 24 Jan | Permitted conclusion | Action |
 |---|---|---|
-| ≥1 delivered inquiry confirmed in `hello@` | The front door is open | Proceed to V1.2 credibility work |
+| ≥1 delivered inquiry from a **non-test, non-IAM address**, confirmed in the group archive | The front door is open | Proceed to V1.2 credibility work. A labelled test does **not** satisfy this — `inq_970dd319dd` already would have, and it is a test |
 | Any `inquiry_failed` | The pipeline is closed; nothing else is measurable | Fix same day |
+| Any open reconciliation mismatch (store ↔ archive ↔ GA4) | No rate may be reported | Report counts only, with the mismatch named |
 | 0 leads, <75 sessions | Inconclusive — report as "not measured" | Change no copy, no design |
 | 0 leads, ≥150 sessions, ≥10 `cta_click` | Evidence the page→form path underperforms | Diagnose form starts and failure codes first |
 | 0 `cta_click` | Nobody engaged the conversion path | The problem is traffic and credibility, not the form |
@@ -345,7 +402,7 @@ and do not draw page-level conclusions from it.
 | Item | Why it is deferred |
 |---|---|
 | Server-side Measurement Protocol for `generate_lead` | Needs a GA4 API secret in Vercel env and a `client_id` bridge from the browser; client-side gating on `delivered` is already truthful and was verified. Revisit if ad-blocker undercounting becomes visible |
-| Durable submission store / dedupe table | Outstanding V1.2 item; without it a retry-after-failure can produce two emails for one intent |
+| Durable submission store / dedupe table | Outstanding V1.2 item. Requirements are specified in §13; without it a retry-after-failure can produce two emails for one intent, and failed inquiries leave no durable trace at all |
 | Consent banner for EEA/UK | Not needed while EEA traffic is incidental; storage is already denied there |
 | GA4 ↔ BigQuery export | 14-month retention is ample for this stage |
 | Microsoft Clarity, CRM, Google Business Profile, paid analytics | Out of scope by instruction; unchanged in the backlog |
@@ -384,3 +441,127 @@ node /tmp/iam-qa/q2-forms.mjs             # form start, lead gating, PII scan, d
 Both suites block `*google-analytics.com*` and `*analytics.google.com*` so they never
 pollute the live property. `NEXT_PUBLIC_GA_DEBUG=true` opens the GA gate on localhost;
 it is never set in Vercel Production, and the Vercel instruments ignore it entirely.
+
+---
+
+## 13 · Durable inquiry capture — requirements (not implemented)
+
+The single operational gap left in the funnel. Requirements only; nothing was built,
+because §8 of the launch report assigns this to V1.2 after a decision.
+
+**Data model — one row per HTTP request, plus an append-only transition log.**
+`inquiry_ref` (unique), `request_id`, `idempotency_key`, `dedupe_hash`,
+`received_at` (UTC), `status` (`received|delivered|rejected|unavailable|timeout|rate_limited|invalid|spam|misconfigured`),
+`status_at`, `attempt_count`, `provider`, `provider_message_id`, `provider_status_code`,
+`provider_error_name` (machine name only), the validated payload fields, `details` at full
+server-accepted length with `details_truncated`, `honeypot_filled`, `source_path`,
+`from_slug` (whitelisted to the nine routes), `referrer_host` (**host only**), `ua_family`,
+`ip_hash` (never the raw IP), `is_test` / `exclusion_reason`, `archive_message_id`,
+`archive_seen_at`, `first_reply_at`, `opportunity_id`, `promoted_at`, `deleted_at`.
+
+**Order of operations.** Persist the validated payload **before** the first provider call,
+then transition the existing row on the result. A timeout must set
+`delivery_unknown = true` and must never be auto-resent — the provider may already have
+delivered it, and Resend's log is checked by `X-IAM-Ref` first.
+
+**Dedupe.** Unique `inquiry_ref`; a client `idempotency_key` minted once per form instance
+and surviving a retry (today a retry mints a new ref and can send twice); a 15-minute
+`dedupe_hash` window as the no-key fallback. Dedupe is never retroactive.
+
+**Failure capture.** Every path that passed validation stores its body, including
+`misconfigured`/`rejected`/`unavailable`/`timeout`, flagged `needs_manual_delivery`, so a
+provider outage cannot destroy a real inquiry — the exact class of loss the 403 era caused.
+Unvalidated paths (rate limit, invalid, oversize, wrong origin) store metadata only.
+
+**Where.** Upstash/Redis over the `KV_REST_API_URL` / `KV_REST_API_TOKEN` variables
+already documented in `.env.example` — no new vendor, no new package, `$0` at IAM volume
+(~1.7 MiB/year, under 1% of the free command allowance). Airtable is rejected: its free
+tier caps at ~160 submissions/month. The write must fail **open** (send anyway, log
+`store_state: "unpersisted"`) and must be bounded to ≤800 ms.
+
+**Retention and PII.** Message text never leaves the store — not to GA4, not to Vercel,
+not to an error tracker. Delivered inquiries 24 months then hard delete; non-lead metadata
+90 days; honeypot bodies never stored. Erasure requests must be executable within 30 days
+and the purge recorded. The published policy must carry the number, not "as long as needed".
+
+**Reconciliation.** Freeze the `[<inq_ref>]` subject and the `X-IAM-Ref` header — they are
+the only join keys. One row per distinct `inquiry_ref` carrying store status, GA4
+`generate_lead` count, archive message count and a verdict (`OK`, `GA4_DUPLICATE`,
+`GA4_MISSING`, `ARCHIVE_MISSING`, `STORE_GAP`, `PHANTOM`, `TEST`). Register `inquiry_ref`,
+`failure_code`, `suppression_reason`, `project_type` and `form_id` as event-scoped custom
+dimensions — GA4 cannot enforce uniqueness, so dedupe lives in the sheet, not in GA4.
+
+**Promotion to the pipeline.** Only `delivered`, or a row a human decided to deliver
+manually. Never `spam`, `invalid`, `rate_limited` or a test. On promotion write
+`[<inquiry_ref>]` as Source URL/Reference, `Lead Channel` from `project_type`, an owner per
+the documented routing (`event`/`staffing` → Williadji; `system`/`training`/`consultation`
+→ Phaedra; `photo`/`other` → Zack), and a next action within one business day. Never
+create a Finance workbook row from an inquiry, and never let the store issue a price.
+
+---
+
+## 14 · Accessibility review — contrast
+
+Raised by the Managing Partner against the contact form success screen and fixed after
+reproduction in a standard browser (headless Chrome, default theme, no forced colours).
+All ratios are WCAG 2.1 with the true composited background and are measured, not estimated.
+
+### Root cause
+
+The palette moved to light `surface-card` (`#f4f2ed`) surfaces while the type inside them
+still assumed a dark background. Two failures followed:
+
+1. `text-white` on a light card — **1.12:1**.
+2. The brand accent as text or as a button fill — `#c8963e` is **2.38:1** on `#f4f2ed` and
+   **2.66:1** under white text. It fails in both directions, so neither "accent text on
+   light" nor "white on accent" is usable.
+
+### Fixed
+
+| Area | Change | Before → after |
+|---|---|---|
+| Success heading / card heading | `text-white` → `text-text-primary` | 1.12 → **15.56:1** |
+| Success body / role copy | `text-zinc-400/500` → `text-text-muted` | 2.34 → **4.76:1** |
+| Field labels | `text-zinc-300` → `text-text-primary` | 1.32 → **15.56:1** |
+| Required marker, links | `text-accent` → new `text-accent-ink` (`#7d5a1a`) | 2.38 → **5.60:1** |
+| Submit, reset, banner buttons | accent fill → dark fill, white text | 2.66 → **17.40:1** |
+| Error banner text + hint | accent/muted → `text-accent-ink` | 2.20 → **4.98:1** |
+| Input placeholders | `placeholder-zinc-600` → `placeholder-zinc-400` | 2.25 → **6.64:1** |
+| Hero eyebrow (5 hero files) | `text-zinc-500` → `text-zinc-400` | 3.61 → **6.64:1** |
+
+Verified in three states — idle form, success screen, error banner — with **zero** text
+nodes below 4.5:1 (worst remaining node 4.76:1), keyboard order unchanged, Enter and Space
+both submitting, and the reset still working.
+
+### Invisible-text bug found while measuring (fixed)
+
+`text-base` was being emitted twice by Tailwind: as a font size, and as a **colour**
+utility, because `@theme` declares `--color-base`. The colour rule won on source order, so
+`"View All Work"` rendered `#1a1a1a` on `#27272a` — **1.17:1, effectively invisible**. All
+18 font-size uses were changed to `text-[1rem]`; the collision cannot recur. Consequence for
+the future: **do not use `text-base` for size while `--color-base` exists.**
+
+### Deliberately not fixed — one palette decision, not a redesign
+
+72 text nodes on 7 pages still sit below 4.5:1, from seven colour pairs:
+
+| Ratio | Pair | Where |
+|---|---|---|
+| 2.20:1 | accent on `#f0e9db` | service chips, step numerals, avatar initials (32 nodes) |
+| 2.34:1 | `#9f9fa9` on `#f4f2ed` | `/about` role descriptions |
+| 2.38:1 | accent on `#f4f2ed` | "Learn more →" |
+| 2.66:1 | white on accent | every primary CTA, nav button (22 nodes) |
+| 3.09:1 | `#71717b` on `#27272a` | "Not sure which fits?" |
+| 3.61:1 | `#71717b` on `#1a1a1a` | service-page paragraphs, `/privacy` small print |
+| 4.31:1 | `#71717b` on `#f4f2ed` | event date, client name |
+
+All of them reduce to the same two questions: **what is the final accent**, and **does a
+primary button carry white or dark text**. The accent is still the placeholder `#c8963e`
+pending the brand palette (AGENTS.md §1 lists the palette as open), so choosing now would
+lock a brand decision by accident. The count fell from 87 to 72 in this pass and the one
+invisible element is gone.
+
+Also open, and correctly non-text (WCAG 1.4.11): the focus ring uses `--accent` and is
+**2.38:1 on light cards** (6.54:1 on dark). It is clearly visible but below the 3:1
+non-text minimum; it should move to `--accent-ink` on light surfaces when the palette is
+settled.

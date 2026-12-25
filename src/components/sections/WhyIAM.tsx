@@ -53,7 +53,7 @@ export function WhyIAM() {
                   {item.title}
                 </h3>
               </div>
-              <p className="text-base text-zinc-600 leading-relaxed">
+              <p className="text-[1rem] text-zinc-600 leading-relaxed">
                 {item.description}
               </p>
             </div>

@@ -42,7 +42,7 @@ export function ServiceProcess({
               <h3 className="mt-4 text-xl font-semibold text-zinc-900">
                 {step.title}
               </h3>
-              <p className="mt-3 text-base text-zinc-600 leading-relaxed">
+              <p className="mt-3 text-[1rem] text-zinc-600 leading-relaxed">
                 {step.description}
               </p>
             </div>

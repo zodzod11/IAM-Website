@@ -14,6 +14,9 @@
   --text-muted: #6b6b6b;
   --accent: #c8963e;
   --accent-hover: #d4a85c;
+  /* Accessible on-surface accent: 5.6:1 on --surface, 6.3:1 with white.
+     --accent itself is 2.38:1 as text on --surface and 2.66:1 under white. */
+  --accent-ink: #7d5a1a;
   --border: #d4d0c8;
   --border-dark: #3a3a3d;
 }
@@ -25,6 +28,7 @@
   --color-base-alt: var(--base-alt);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
   --color-text-primary: var(--text-primary);
   --color-text-on-base: var(--text-on-base);
   --color-text-muted: var(--text-muted);

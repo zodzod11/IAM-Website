@@ -22,7 +22,7 @@ export default function Contact() {
         }}
       >
         <div className="max-w-4xl text-center">
-          <p className="text-sm font-medium text-zinc-500 mb-4 tracking-wider uppercase">
+          <p className="text-sm font-medium text-zinc-400 mb-4 tracking-wider uppercase">
             Impact - Audio &amp; Media
           </p>
           <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
@@ -41,11 +41,11 @@ export default function Contact() {
           <div className="grid gap-8 md:grid-cols-3 md:gap-12">
             {/* ── Form ─────────────────────────────── */}
             <div className="md:col-span-2 surface-card rounded-lg p-6 md:p-8">
-              <h2 className="text-2xl font-bold text-white mb-2">
+              <h2 className="text-2xl font-bold text-text-primary mb-2">
                 Tell Us About Your Project
               </h2>
-              <p className="text-sm text-zinc-500 mb-6">
-                All fields marked with <span className="text-accent">*</span> are required.
+              <p className="text-sm text-text-muted mb-6">
+                All fields marked with <span className="text-accent-ink">*</span> are required.
               </p>
 
               <ContactForm />
@@ -54,31 +54,31 @@ export default function Contact() {
             {/* ── Sidebar ──────────────────────────── */}
             <aside className="space-y-8">
               <div className="surface-card rounded-lg p-6">
-                <h3 className="text-lg font-semibold text-white mb-3">
+                <h3 className="text-lg font-semibold text-text-primary mb-3">
                   Other Ways to Connect
                 </h3>
-                <ul className="space-y-3 text-sm text-zinc-400">
+                <ul className="space-y-3 text-sm text-text-muted">
                   <li>
-                    <span className="block text-xs text-zinc-500 uppercase tracking-wider">
+                    <span className="block text-xs text-text-muted uppercase tracking-wider">
                       Email
                     </span>
                     <a
                       href="mailto:hello@impactaudiomedia.com"
                       data-cta="contact_page_email_inline"
                       data-surface="aside"
-                      className="text-accent hover:underline"
+                      className="text-accent-ink underline"
                     >
                       hello@impactaudiomedia.com
                     </a>
                   </li>
                   <li>
-                    <span className="block text-xs text-zinc-500 uppercase tracking-wider">
+                    <span className="block text-xs text-text-muted uppercase tracking-wider">
                       Service Area
                     </span>
                     <span>Greater Boston, Massachusetts &amp; New England</span>
                   </li>
                   <li>
-                    <span className="block text-xs text-zinc-500 uppercase tracking-wider">
+                    <span className="block text-xs text-text-muted uppercase tracking-wider">
                       Response Time
                     </span>
                     <span>Usually within two business days</span>
@@ -88,11 +88,11 @@ export default function Contact() {
 
 
               <div className="surface-card rounded-lg p-6 text-center">
-                <p className="text-sm text-zinc-400">
+                <p className="text-sm text-text-muted">
                   Prefer to call or email instead?
                 </p>
                 <div className="mt-4">
-                  <Button href="mailto:hello@impactaudiomedia.com" variant="secondary" size="sm" cta="contact_page_email" surface="aside">
+                  <Button href="mailto:hello@impactaudiomedia.com" variant="onSurface" size="sm" cta="contact_page_email" surface="aside">
                     Send an Email
                   </Button>
                 </div>

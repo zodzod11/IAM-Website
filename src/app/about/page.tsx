@@ -63,7 +63,7 @@ export default function About() {
         }}
       >
         <div className="max-w-4xl text-center">
-          <p className="text-sm font-medium text-zinc-500 mb-4 tracking-wider uppercase">
+          <p className="text-sm font-medium text-zinc-400 mb-4 tracking-wider uppercase">
             Impact - Audio &amp; Media
           </p>
           <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
@@ -125,7 +125,7 @@ export default function About() {
                   <Icon name={v.icon} className="h-6 w-6 text-accent" />
                   <h3 className="text-xl font-semibold text-zinc-900">{v.title}</h3>
                 </div>
-                <p className="text-base text-zinc-600 leading-relaxed">{v.desc}</p>
+                <p className="text-[1rem] text-zinc-600 leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>

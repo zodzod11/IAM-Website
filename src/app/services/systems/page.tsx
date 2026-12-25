@@ -92,7 +92,7 @@ export default function AVSystems() {
                   <Icon name={f.icon} className="h-6 w-6 text-accent" />
                   <h3 className="text-xl font-semibold text-zinc-900">{f.title}</h3>
                 </div>
-                <p className="text-base text-zinc-600 leading-relaxed">{f.desc}</p>
+                <p className="text-[1rem] text-zinc-600 leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -128,7 +128,7 @@ export default function AVSystems() {
                   <Icon name={item.icon} className="h-6 w-6 text-accent" />
                   <h3 className="text-lg font-semibold text-white">{item.title}</h3>
                 </div>
-                <p className="text-base text-zinc-400 leading-relaxed">
+                <p className="text-[1rem] text-zinc-400 leading-relaxed">
                   {item.desc}
                 </p>
               </div>

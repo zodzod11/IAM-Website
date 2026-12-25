@@ -51,13 +51,13 @@ type FieldProps = {
 function Field({ label, required, error, children }: FieldProps) {
   return (
     <div>
-      <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+      <label className="block text-sm font-medium text-text-primary mb-1.5">
         {label}
-        {required && <span className="text-accent"> *</span>}
+        {required && <span className="text-accent-ink"> *</span>}
       </label>
       {children}
       {error && (
-        <p className="mt-1 text-xs text-accent">{error}</p>
+        <p className="mt-1 text-xs text-accent-ink">{error}</p>
       )}
     </div>
   );
@@ -94,7 +94,7 @@ function buildMailto(d: FormData, reference: string): string {
 }
 
 const INPUT_CLASS =
-  "w-full px-4 py-3 rounded bg-base border border-border-dark text-white text-sm placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all";
+  "w-full px-4 py-3 rounded bg-base border border-border-dark text-white text-sm placeholder-zinc-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all";
 
 /**
  * Client-side contact form with controlled inputs, inline validation,
@@ -249,22 +249,22 @@ export function ContactForm() {
   if (state === "success") {
     return (
       <div className="surface-card rounded-lg p-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent"><Icon name="check" className="h-7 w-7" /></div>
-        <h2 className="text-2xl font-bold text-white">Thanks for reaching out!</h2>
-        <p className="mt-4 text-lg text-zinc-400">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent-ink"><Icon name="check" className="h-7 w-7" /></div>
+        <h2 className="text-2xl font-bold text-text-primary">Thanks for reaching out!</h2>
+        <p className="mt-4 text-lg text-text-muted">
           Your inquiry has been sent to our team. We usually reply within two
           business days.
         </p>
-        <p className="mt-4 text-zinc-500">
+        <p className="mt-4 text-text-muted">
           In the meantime, feel free to email us directly at{" "}
-          <a href="mailto:hello@impactaudiomedia.com" className="text-accent hover:underline">
+          <a href="mailto:hello@impactaudiomedia.com" className="text-accent-ink underline">
             hello@impactaudiomedia.com
           </a>
         </p>
         <button
           type="button"
           onClick={() => setState("idle")}
-          className="mt-8 inline-flex items-center px-6 py-3 text-sm font-medium rounded bg-accent/20 text-accent hover:bg-accent/30 transition-all"
+          className="mt-8 inline-flex items-center px-6 py-3 text-sm font-medium rounded bg-base text-white hover:bg-base-alt transition-all"
         >
           Submit another inquiry
         </button>
@@ -409,7 +409,7 @@ export function ContactForm() {
         <div
           role="alert"
           aria-live="assertive"
-          className="rounded-lg bg-accent/10 border border-accent/30 px-4 py-4 text-sm text-accent"
+          className="rounded-lg bg-accent/15 border border-accent/40 px-4 py-4 text-sm text-accent-ink"
         >
           <p>{errorMessage}</p>
           {/* A button, not an <a>: the mailto carries the whole inquiry, and
@@ -423,11 +423,11 @@ export function ContactForm() {
             onClick={() => {
               window.location.href = buildMailto(data, errorRef);
             }}
-            className="mt-3 inline-flex items-center rounded bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover transition-all"
+            className="mt-3 inline-flex items-center rounded bg-base px-4 py-2 text-sm font-medium text-white hover:bg-base-alt transition-all"
           >
             Email this inquiry instead
           </button>
-          <p className="mt-2 text-xs text-accent/80">
+          <p className="mt-2 text-xs text-accent-ink">
             Opens your mail app with this message filled in.
             {errorRef ? ` Reference: ${errorRef}.` : ""}
           </p>
@@ -435,17 +435,17 @@ export function ContactForm() {
       )}
 
       {/* Privacy note */}
-      <p className="text-xs text-zinc-600">
+      <p className="text-xs text-text-muted">
         By submitting this form, you agree that IAM may contact you regarding your inquiry.
         Your information will not be shared with third parties. See our{" "}
-        <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a>.
+        <a href="/privacy" className="text-accent-ink underline">Privacy Policy</a>.
       </p>
 
       {/* Submit */}
       <button
         type="submit"
         disabled={state === "submitting"}
-        className="w-full py-4 text-base font-medium rounded bg-accent text-white hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+        className="w-full py-4 text-[1rem] font-medium rounded bg-base text-white hover:bg-base-alt disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
       >
         {state === "submitting" ? "Sending…" : "Send Inquiry"}
       </button>

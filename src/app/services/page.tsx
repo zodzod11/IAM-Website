@@ -22,7 +22,7 @@ export default function ServicesOverview() {
         }}
       >
         <div className="max-w-4xl text-center">
-          <p className="text-sm font-medium text-zinc-500 mb-4 tracking-wider uppercase">
+          <p className="text-sm font-medium text-zinc-400 mb-4 tracking-wider uppercase">
             Impact - Audio &amp; Media
           </p>
           <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
@@ -58,7 +58,7 @@ export default function ServicesOverview() {
                   <p className="text-sm text-zinc-500">Live events</p>
                 </div>
               </div>
-              <p className="text-base text-zinc-600 leading-relaxed">
+              <p className="text-[1rem] text-zinc-600 leading-relaxed">
                 Live sound, video, lighting, and media production for
                 events that matter. From conferences to celebrations,
                 IAM handles the technical production.
@@ -90,7 +90,7 @@ export default function ServicesOverview() {
                   <p className="text-sm text-zinc-500">Design &amp; installation</p>
                 </div>
               </div>
-              <p className="text-base text-zinc-600 leading-relaxed">
+              <p className="text-[1rem] text-zinc-600 leading-relaxed">
                 Assessment, design, integration and commissioning. IAM
                 improves the systems organizations already own before
                 recommending replacements, and phases larger work to fit
@@ -123,7 +123,7 @@ export default function ServicesOverview() {
                   <p className="text-sm text-zinc-500">Ministry support</p>
                 </div>
               </div>
-              <p className="text-base text-zinc-600 leading-relaxed">
+              <p className="text-[1rem] text-zinc-600 leading-relaxed">
                 Training, hands-on support and long-term care for ministry
                 teams. IAM builds reliable worship technology, develops
                 volunteers and plans improvements over time.

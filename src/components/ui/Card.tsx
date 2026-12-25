@@ -38,7 +38,7 @@ export function Card({
         <h3 className="text-xl font-semibold tracking-tight text-zinc-900">
           {title}
         </h3>
-        <p className="text-base text-zinc-600 leading-relaxed">
+        <p className="text-[1rem] text-zinc-600 leading-relaxed">
           {description}
         </p>
         {href && (

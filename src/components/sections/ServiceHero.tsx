@@ -23,7 +23,7 @@ export function ServiceHero({
       }}
     >
       <div className="max-w-4xl text-center">
-        <p className="text-sm font-medium text-zinc-500 mb-4 tracking-wider uppercase">
+        <p className="text-sm font-medium text-zinc-400 mb-4 tracking-wider uppercase">
           Impact - Audio &amp; Media
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
